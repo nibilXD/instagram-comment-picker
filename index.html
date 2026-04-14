@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0">
+<title>Giveaway Comment Picker</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+:root{
+  --bg:#f5f6fa;
+  --white:#ffffff;
+  --border:#e4e4ec;
+  --text:#0e0e14;
+  --sub:#64647a;
+  --light:#a0a0b8;
+  --blue:#0095f6;
+  --blue-dk:#006cbf;
+  --blue-bg:#eff7ff;
+  --ig1:#f09433;--ig2:#e6683c;--ig3:#dc2743;--ig4:#cc2366;--ig5:#bc1888;
+  --green:#16a34a;
+  --shadow-xs:0 1px 3px rgba(0,0,0,0.05);
+  --shadow:0 2px 14px rgba(0,0,0,0.07);
+  --shadow-lg:0 8px 36px rgba(0,0,0,0.11);
+  --r:16px;--r-sm:10px;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Manrope',sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased;}
+
+#landingPage{display:block;}
+#pickerPage{display:none;}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,0.93);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  height:56px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;
+}
+.nav-brand{display:flex;align-items:center;gap:9px;text-decoration:none;}
+.nav-logo-icon{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--ig1),var(--ig3),var(--ig5));display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.nav-name{font-size:15px;font-weight:800;letter-spacing:-0.3px;color:var(--text);}
+.nav-name span{background:linear-gradient(135deg,var(--ig3),var(--ig5));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.nav-cta{background:var(--blue);color:white;border:none;border-radius:20px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Manrope',sans-serif;transition:all 0.2s;white-space:nowrap;}
+.nav-cta:hover{background:var(--blue-dk);}
+
+/* HERO */
+.hero{max-width:640px;margin:0 auto;padding:48px 20px 44px;text-align:center;}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:var(--blue-bg);border:1px solid #c2dfff;color:var(--blue);border-radius:20px;padding:5px 13px;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:20px;}
+.hero h1{font-size:clamp(26px,7vw,46px);font-weight:900;line-height:1.15;letter-spacing:-0.03em;margin-bottom:14px;}
+.hero h1 .g{background:linear-gradient(135deg,var(--ig2),var(--ig5));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{font-size:15px;color:var(--sub);font-weight:500;max-width:400px;margin:0 auto 32px;line-height:1.7;}
+
+/* URL BOX */
+.url-box{background:var(--white);border-radius:var(--r);border:1.5px solid var(--border);padding:18px;box-shadow:var(--shadow-lg);max-width:500px;margin:0 auto 24px;text-align:left;}
+.url-lbl{font-size:11px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:9px;}
+.url-row{display:flex;gap:8px;}
+.url-inp{flex:1;min-width:0;background:#f5f6fa;border:1.5px solid var(--border);border-radius:var(--r-sm);padding:12px 14px;font-size:13px;font-family:'Manrope',sans-serif;color:var(--text);outline:none;transition:border-color 0.2s,box-shadow 0.2s,background 0.2s;}
+.url-inp:focus{border-color:var(--blue);background:white;box-shadow:0 0 0 3px rgba(0,149,246,0.1);}
+.url-inp::placeholder{color:var(--light);}
+.go-btn{background:linear-gradient(135deg,var(--ig3),var(--ig5));color:white;border:none;border-radius:var(--r-sm);padding:12px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Manrope',sans-serif;transition:opacity 0.2s,transform 0.1s;white-space:nowrap;}
+.go-btn:hover{opacity:0.88;}
+.go-btn:active{transform:scale(0.97);}
+.go-btn:disabled{opacity:0.5;cursor:default;}
+.url-hint{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--light);margin-top:9px;font-weight:500;flex-wrap:wrap;gap:4px;}
+
+/* STATS ROW */
+.hero-stats{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;padding:0 12px;}
+.hs{text-align:center;}
+.hs-n{font-size:22px;font-weight:900;}
+.hs-l{font-size:10px;color:var(--sub);font-weight:700;text-transform:uppercase;letter-spacing:0.05em;}
+.hs-div{width:1px;height:30px;background:var(--border);}
+
+/* SECTIONS */
+.sec{max-width:640px;margin:0 auto;padding:0 20px 48px;}
+.sec-tag{font-size:11px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;text-align:center;}
+.sec-h{font-size:clamp(20px,4vw,26px);font-weight:900;text-align:center;letter-spacing:-0.02em;margin-bottom:6px;}
+.sec-p{font-size:14px;color:var(--sub);text-align:center;margin-bottom:28px;font-weight:500;line-height:1.6;}
+
+/* STEPS */
+.steps{display:flex;flex-direction:column;gap:10px;}
+.step{background:var(--white);border-radius:var(--r);border:1.5px solid var(--border);padding:18px 16px;display:flex;align-items:flex-start;gap:14px;box-shadow:var(--shadow-xs);}
+.s-num{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:white;flex-shrink:0;}
+.n1{background:linear-gradient(135deg,var(--ig1),var(--ig2));}
+.n2{background:linear-gradient(135deg,var(--ig2),var(--ig3));}
+.n3{background:linear-gradient(135deg,var(--ig3),var(--ig4));}
+.n4{background:linear-gradient(135deg,var(--ig4),var(--ig5));}
+.s-txt h3{font-size:14px;font-weight:700;margin-bottom:3px;}
+.s-txt p{font-size:12px;color:var(--sub);font-weight:500;line-height:1.6;}
+
+/* FEATURES */
+.feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;}
+.feat{background:var(--white);border-radius:var(--r);border:1.5px solid var(--border);padding:18px 16px;box-shadow:var(--shadow-xs);}
+.feat-ico{font-size:24px;margin-bottom:9px;}
+.feat h4{font-size:13px;font-weight:700;margin-bottom:3px;}
+.feat p{font-size:12px;color:var(--sub);font-weight:500;line-height:1.55;}
+
+/* TRUST */
+.trust{background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:20px;margin-bottom:48px;display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;}
+.ti{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--sub);}
+.ti span{font-size:18px;}
+
+/* CTA */
+.cta-wrap{max-width:480px;margin:0 auto;padding:0 20px 64px;}
+.cta-card{background:linear-gradient(135deg,#0f172a,#1e1b4b);border-radius:var(--r);padding:36px 24px;text-align:center;}
+.cta-card h2{font-size:22px;font-weight:900;color:white;margin-bottom:8px;letter-spacing:-0.02em;}
+.cta-card p{font-size:13px;color:rgba(255,255,255,0.6);margin-bottom:22px;font-weight:500;}
+.cta-btn{background:white;color:#0f172a;border:none;border-radius:var(--r-sm);padding:14px 28px;font-size:14px;font-weight:800;cursor:pointer;font-family:'Manrope',sans-serif;transition:all 0.2s;}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,255,255,0.2);}
+
+footer{border-top:1px solid var(--border);padding:18px 20px;text-align:center;font-size:11px;color:var(--light);font-weight:500;}
+
+/* ── PICKER PAGE ── */
+.picker-wrap{max-width:460px;margin:0 auto;padding:16px 16px 80px;}
+
+.back-btn{display:inline-flex;align-items:center;gap:7px;background:var(--white);border:1.5px solid var(--border);border-radius:20px;padding:7px 14px;font-size:13px;font-weight:600;color:var(--sub);cursor:pointer;font-family:'Manrope',sans-serif;margin-bottom:16px;transition:all 0.2s;}
+.back-btn:hover{border-color:var(--blue);color:var(--blue);}
+
+/* progress */
+.prog-wrap{height:3px;background:var(--border);border-radius:99px;margin-bottom:14px;overflow:hidden;display:none;}
+.prog-wrap.show{display:block;}
+.prog-bar{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--ig1),var(--ig3),var(--ig5));animation:prog 1.8s cubic-bezier(.4,0,.2,1) forwards;}
+@keyframes prog{0%{width:0%}65%{width:72%}100%{width:100%}}
+
+/* skeleton */
+.sk-card{background:var(--white);border-radius:var(--r);border:1.5px solid var(--border);overflow:hidden;margin-bottom:12px;box-shadow:var(--shadow);display:none;}
+.sk-card.show{display:block;}
+.sk{background:linear-gradient(90deg,#eaeaec 25%,#f4f4f6 50%,#eaeaec 75%);background-size:200% 100%;animation:shim 1.4s infinite;border-radius:6px;}
+@keyframes shim{to{background-position:-200% 0}}
+.sk-img{width:100%;height:240px;border-radius:0;}
+.sk-body{padding:14px;}
+.sk-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.sk-av{width:38px;height:38px;border-radius:50%;}
+.sk-ls{flex:1;display:flex;flex-direction:column;gap:6px;}
+.sk-l{height:10px;}
+.sk-l.w5{width:55%;}
+.sk-l.w3{width:35%;}
+.sk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.sk-b{height:48px;border-radius:8px;}
+
+/* post card */
+.post-card{background:var(--white);border-radius:var(--r);overflow:hidden;border:1.5px solid var(--border);margin-bottom:12px;box-shadow:var(--shadow);display:none;}
+.post-card.show{display:block;animation:fadeUp 0.4s ease both;}
+.post-thumb{width:100%;height:260px;object-fit:cover;object-position:center top;display:block;}
+.post-body{padding:14px;}
+.post-urow{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.post-ring{width:38px;height:38px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--ig1),var(--ig3),var(--ig5));padding:2px;}
+.post-pfp{width:100%;height:100%;border-radius:50%;border:2.5px solid white;overflow:hidden;}
+.post-pfp img{width:100%;height:100%;object-fit:cover;}
+.post-uname{font-size:14px;font-weight:700;}
+.post-date{font-size:11px;color:var(--sub);font-weight:500;}
+.post-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.pst{background:#f5f6fa;border-radius:9px;padding:9px 4px;text-align:center;}
+.pst-n{font-size:14px;font-weight:800;}
+.pst-l{font-size:9px;color:var(--sub);font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-top:1px;}
+
+/* options card */
+.opt-card{background:var(--white);border-radius:var(--r);border:1.5px solid var(--border);padding:16px;margin-bottom:12px;box-shadow:var(--shadow);display:none;}
+.opt-card.show{display:block;animation:fadeUp 0.4s 0.05s ease both;}
+.opt-title{font-size:11px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px;}
+.orow{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border);}
+.orow:last-of-type{border-bottom:none;}
+.oleft{display:flex;align-items:center;gap:10px;}
+.oico{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;}
+.oico.r{background:#fff1f0;}
+.oico.b{background:#eff7ff;}
+.o-ttl{font-size:13px;font-weight:700;}
+.o-sub{font-size:11px;color:var(--sub);font-weight:500;margin-top:1px;}
+
+/* toggle */
+.tgl{position:relative;width:44px;height:24px;cursor:pointer;display:inline-block;flex-shrink:0;}
+.tgl input{display:none;}
+.tgl-bg{width:100%;height:100%;background:#d4d4dc;border-radius:12px;transition:background 0.25s;display:block;}
+.tgl input:checked~.tgl-bg{background:var(--blue);}
+.tgl-dot{position:absolute;top:2px;left:2px;width:20px;height:20px;background:white;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,0.2);transition:transform 0.25s;}
+.tgl input:checked~.tgl-dot{transform:translateX(20px);}
+
+/* counter */
+.ctr{display:flex;align-items:center;gap:10px;}
+.ctr-btn{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--border);background:white;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text);transition:all 0.15s;font-family:'Manrope',sans-serif;}
+.ctr-btn:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-bg);}
+.ctr-n{font-size:17px;font-weight:800;min-width:20px;text-align:center;}
+
+.pick-btn{width:100%;margin-top:14px;border:none;border-radius:var(--r-sm);padding:14px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Manrope',sans-serif;color:white;background:linear-gradient(135deg,var(--ig3),var(--ig5));transition:opacity 0.2s,transform 0.1s;}
+.pick-btn:hover{opacity:0.88;}
+.pick-btn:active{transform:scale(0.99);}
+
+/* MODAL */
+.modal-ov{position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:300;display:none;opacity:0;transition:opacity 0.3s;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
+.modal-ov.open{display:flex;align-items:flex-end;justify-content:center;}
+.modal-ov.shown{opacity:1;}
+.modal{background:white;border-radius:22px 22px 0 0;width:100%;max-width:460px;transform:translateY(100%);transition:transform 0.4s cubic-bezier(0.32,0.72,0,1);padding-bottom:env(safe-area-inset-bottom,16px);max-height:90vh;overflow-y:auto;}
+.modal.up{transform:translateY(0);}
+.modal-handle{width:34px;height:4px;background:#e0e0e8;border-radius:2px;margin:11px auto 0;}
+.modal-top{padding:12px 18px 13px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:white;z-index:1;}
+.modal-ttl{font-size:16px;font-weight:800;}
+.modal-x{width:26px;height:26px;border-radius:50%;background:#f0f0f4;border:none;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;color:var(--sub);}
+
+/* roller */
+.roller-sec{padding:18px;}
+.roller-lbl{font-size:11px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:0.08em;text-align:center;margin-bottom:10px;}
+.roller-win{height:58px;overflow:hidden;position:relative;background:#f5f6fa;border-radius:11px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;}
+.roller-win::before,.roller-win::after{content:'';position:absolute;left:0;right:0;height:16px;z-index:2;pointer-events:none;}
+.roller-win::before{top:0;background:linear-gradient(to bottom,#f5f6fa,transparent);}
+.roller-win::after{bottom:0;background:linear-gradient(to top,#f5f6fa,transparent);}
+.r-track{display:flex;flex-direction:column;align-items:center;gap:1px;}
+.ri{font-size:12px;font-weight:500;color:#c0c0cc;padding:4px 10px;border-radius:6px;white-space:nowrap;font-family:'Manrope',sans-serif;}
+.ri.on{font-size:14px;font-weight:800;color:var(--text);background:white;border:1.5px solid var(--border);}
+
+/* WINNER ITEMS */
+.w-list{padding:4px 18px 14px;}
+.w-item{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 0;border-bottom:1px solid var(--border);
+  animation:fadeUp 0.4s cubic-bezier(0.34,1.3,0.64,1) both;
+}
+.w-item:last-child{border-bottom:none;}
+.w-medal{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.m1{background:#fff8e1;}
+.m2{background:#f4f4f4;}
+.m3{background:#fdf3ea;}
+.mn{background:#f0f0f4;font-size:12px;font-weight:700;color:var(--sub);}
+.w-info{flex:1;min-width:0;}
+.w-name{font-size:14px;font-weight:700;}
+.w-cmt{font-size:12px;color:var(--sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px;}
+/* visit profile button */
+.w-visit{
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--blue-bg);color:var(--blue);
+  border:1.5px solid #c2dfff;border-radius:20px;
+  padding:6px 10px;font-size:11px;font-weight:700;
+  cursor:pointer;font-family:'Manrope',sans-serif;
+  text-decoration:none;white-space:nowrap;flex-shrink:0;
+  transition:all 0.15s;
+}
+.w-visit:hover{background:var(--blue);color:white;border-color:var(--blue);}
+.w-visit svg{width:11px;height:11px;}
+
+/* disqualify button */
+.w-disq{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:28px;height:28px;border-radius:50%;
+  background:#fff1f0;border:1.5px solid #fcc;
+  color:#e11d48;font-size:13px;cursor:pointer;
+  flex-shrink:0;transition:all 0.15s;
+  font-family:'Manrope',sans-serif;line-height:1;
+}
+.w-disq:hover{background:#e11d48;color:white;border-color:#e11d48;}
+
+/* disqualified state */
+.w-item.disqualified{opacity:0.45;background:#fafafa;}
+.w-item.disqualified .w-medal{background:#f0f0f0!important;font-size:13px;color:#bbb;}
+.w-item.disqualified .w-name{text-decoration:line-through;color:var(--sub);}
+.w-item.disqualified .w-disq{display:none;}
+.w-item.disqualified .w-visit{display:none;}
+.w-item.disqualified .w-undo{display:inline-flex!important;}
+
+/* undo button (hidden by default) */
+.w-undo{
+  display:none;
+  align-items:center;gap:4px;
+  background:#f0f0f4;color:var(--sub);
+  border:1.5px solid var(--border);border-radius:20px;
+  padding:5px 10px;font-size:11px;font-weight:700;
+  cursor:pointer;font-family:'Manrope',sans-serif;
+  white-space:nowrap;flex-shrink:0;transition:all 0.15s;
+}
+.w-undo:hover{border-color:var(--blue);color:var(--blue);}
+
+/* substitute badge */
+.w-sub-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  background:#f0fdf4;color:#16a34a;
+  border:1.5px solid #bbf7d0;border-radius:6px;
+  padding:2px 7px;font-size:10px;font-weight:700;
+  margin-top:3px;letter-spacing:0.03em;
+}
+
+/* sub section */
+.sub-section{padding:0 18px 14px;}
+.sub-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 0 8px;
+  border-top:2px dashed var(--border);
+  margin-top:4px;
+}
+.sub-title{font-size:12px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:0.07em;}
+.sub-count-badge{background:#fff7ed;color:#ea580c;border:1.5px solid #fed7aa;border-radius:20px;padding:3px 9px;font-size:11px;font-weight:700;}
+.no-subs{font-size:13px;color:var(--light);text-align:center;padding:12px 0;font-weight:500;}
+
+/* disqualify count bar */
+.disq-bar{
+  display:none;
+  align-items:center;justify-content:space-between;
+  background:#fff7ed;border:1.5px solid #fed7aa;
+  border-radius:10px;padding:10px 14px;margin:0 18px 4px;
+  font-size:13px;font-weight:600;color:#ea580c;
+}
+.disq-bar.show{display:flex;}
+.disq-bar-hint{font-size:11px;font-weight:500;color:#f97316;}
+
+/* modal footer */
+.modal-foot{padding:0 18px 18px;display:none;gap:10px;}
+.modal-foot.show{display:flex;}
+.mf-btn{flex:1;padding:12px;border-radius:var(--r-sm);font-size:13px;font-weight:700;cursor:pointer;font-family:'Manrope',sans-serif;border:none;transition:all 0.15s;}
+.mf-btn.out{background:white;border:1.5px solid var(--border);color:var(--text);}
+.mf-btn.out:hover{border-color:var(--blue);color:var(--blue);}
+.mf-btn.fill{background:linear-gradient(135deg,var(--ig3),var(--ig5));color:white;}
+.mf-btn.fill:hover{opacity:0.88;}
+
+/* confetti */
+.conf{position:fixed;inset:0;pointer-events:none;z-index:999;overflow:hidden;}
+.cp{position:absolute;top:-10px;width:7px;height:7px;animation:cpf linear forwards;border-radius:1px;}
+@keyframes cpf{to{transform:translateY(105vh) rotate(540deg);opacity:0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div class="conf" id="confHost"></div>
+
+<!-- MODAL -->
+<div class="modal-ov" id="modalOv">
+  <div class="modal" id="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-top">
+      <div class="modal-ttl" id="modalTtl">Picking winners…</div>
+      <button class="modal-x" onclick="closeModal()">✕</button>
+    </div>
+    <div class="roller-sec" id="rollerSec">
+      <div class="roller-lbl">Shuffling through comments</div>
+      <div class="roller-win"><div class="r-track" id="rTrack"></div></div>
+    </div>
+    <div class="disq-bar" id="disqBar">
+      <span id="disqBarText">0 disqualified</span>
+      <span class="disq-bar-hint">Tap ❌ to disqualify</span>
+    </div>
+    <div class="w-list" id="wList"></div>
+    <div class="sub-section" id="subSection" style="display:none">
+      <div class="sub-header">
+        <span class="sub-title">🔄 Substitutes</span>
+        <span class="sub-count-badge" id="subCountBadge">0 needed</span>
+      </div>
+      <div id="subList"></div>
+    </div>
+    <div class="modal-foot" id="modalFoot">
+      <button class="mf-btn out" onclick="closeModal();resetPick()">↩ Pick Again</button>
+      <button class="mf-btn fill" onclick="shareWinners()">Share 🎉</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ LANDING ══════════ -->
+<div id="landingPage">
+  <nav>
+    <div class="nav-brand">
+      <div class="nav-logo-icon">🎁</div>
+      <div class="nav-name">Giveaway<span>Picker</span></div>
+    </div>
+    <button class="nav-cta" onclick="scrollToBox()">Try it free →</button>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-badge">✨ Free · Fair · Instant</div>
+    <h1>Pick Instagram<br>Giveaway Winners<br><span class="g">Fairly & Instantly</span></h1>
+    <p class="hero-sub">Paste your post link, filter spam, choose how many winners — done in seconds.</p>
+
+    <div class="url-box" id="heroBox">
+      <div class="url-lbl">Paste your Instagram post URL</div>
+      <div class="url-row">
+        <input class="url-inp" id="heroUrl" type="url" placeholder="https://www.instagram.com/reel/..." autocomplete="off"/>
+        <button class="go-btn" onclick="goToPicker()">Pick Winners →</button>
+      </div>
+      <div class="url-hint">🔒 No login required &nbsp;·&nbsp; Works with Reels, Posts &amp; Carousels</div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hs"><div class="hs-n">10K+</div><div class="hs-l">Giveaways run</div></div>
+      <div class="hs-div"></div>
+      <div class="hs"><div class="hs-n">100%</div><div class="hs-l">Random & fair</div></div>
+      <div class="hs-div"></div>
+      <div class="hs"><div class="hs-n">Free</div><div class="hs-l">Always</div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-tag">How it works</div>
+    <div class="sec-h">Pick a winner in 4 steps</div>
+    <p class="sec-p">No sign-up, no setup — just paste and pick.</p>
+    <div class="steps">
+      <div class="step"><div class="s-num n1">1</div><div class="s-txt"><h3>Paste your Instagram URL</h3><p>Copy the link to your giveaway post or reel and paste it above.</p></div></div>
+      <div class="step"><div class="s-num n2">2</div><div class="s-txt"><h3>Post details load automatically</h3><p>Thumbnail, username, views, likes and total comments load instantly.</p></div></div>
+      <div class="step"><div class="s-num n3">3</div><div class="s-txt"><h3>Configure your settings</h3><p>Block spam and duplicates, then choose how many winners you need.</p></div></div>
+      <div class="step"><div class="s-num n4">4</div><div class="s-txt"><h3>Hit Pick Winners &amp; celebrate!</h3><p>Watch the random selector spin and announce your winners instantly.</p></div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-tag">Features</div>
+    <div class="sec-h">Everything you need</div>
+    <p class="sec-p">Built for creators, brands and anyone running giveaways.</p>
+    <div class="feats">
+      <div class="feat"><div class="feat-ico">🚫</div><h4>Spam Blocker</h4><p>Filters duplicate usernames automatically for fair results.</p></div>
+      <div class="feat"><div class="feat-ico">🎲</div><h4>True Random</h4><p>Truly random selection — no bias, no manipulation.</p></div>
+      <div class="feat"><div class="feat-ico">🏆</div><h4>Multiple Winners</h4><p>Pick 1 to 10 unique winners from your comments in one go.</p></div>
+      <div class="feat"><div class="feat-ico">⚡</div><h4>Instant Results</h4><p>Get your winners in seconds with no loading delays.</p></div>
+      <div class="feat"><div class="feat-ico">🔒</div><h4>No Login Needed</h4><p>Zero sign-up required. Just paste your link.</p></div>
+      <div class="feat"><div class="feat-ico">📱</div><h4>Mobile Friendly</h4><p>Works perfectly on any device — phone, tablet or desktop.</p></div>
+    </div>
+  </div>
+
+  <div class="trust">
+    <div class="ti"><span>✅</span>No account required</div>
+    <div class="ti"><span>🔐</span>100% private</div>
+    <div class="ti"><span>🆓</span>Always free</div>
+    <div class="ti"><span>⚡</span>Works instantly</div>
+  </div>
+
+  <div class="cta-wrap">
+    <div class="cta-card">
+      <h2>Ready to pick your winner?</h2>
+      <p>Join thousands of creators who run fair giveaways with GiveawayPicker.</p>
+      <button class="cta-btn" onclick="scrollToBox()">Start free — it's instant →</button>
+    </div>
+  </div>
+
+  <footer>© 2025 GiveawayPicker · Built for Instagram creators · Free to use</footer>
+</div>
+
+<!-- ══════════ PICKER PAGE ══════════ -->
+<div id="pickerPage">
+  <nav>
+    <div class="nav-brand">
+      <div class="nav-logo-icon">🎁</div>
+      <div class="nav-name">Giveaway<span>Picker</span></div>
+    </div>
+  </nav>
+  <div class="picker-wrap">
+    <button class="back-btn" onclick="goBack()">← Back</button>
+    <div class="prog-wrap" id="progWrap"><div class="prog-bar" id="progBar"></div></div>
+
+    <!-- skeleton -->
+    <div class="sk-card" id="skCard">
+      <div class="sk sk-img"></div>
+      <div class="sk-body">
+        <div class="sk-row"><div class="sk sk-av"></div><div class="sk-ls"><div class="sk sk-l w5"></div><div class="sk sk-l w3"></div></div></div>
+        <div class="sk-grid"><div class="sk sk-b"></div><div class="sk sk-b"></div><div class="sk sk-b"></div><div class="sk sk-b"></div></div>
+      </div>
+    </div>
+
+    <!-- post card -->
+    <div class="post-card" id="postCard">
+      <img class="post-thumb" id="postThumb" src="" alt=""/>
+      <div class="post-body">
+        <div class="post-urow">
+          <div class="post-ring"><div class="post-pfp"><img id="postPfp" src="" alt=""/></div></div>
+          <div><div class="post-uname">wolf_clothing_store_</div><div class="post-date">7 April 2026</div></div>
+        </div>
+        <div class="post-stats">
+          <div class="pst"><div class="pst-n">8kK</div><div class="pst-l">Views</div></div>
+          <div class="pst"><div class="pst-n">347</div><div class="pst-l">Likes</div></div>
+          <div class="pst"><div class="pst-n">1,767</div><div class="pst-l">Comments</div></div>
+          <div class="pst"><div class="pst-n">842</div><div class="pst-l">Unique</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- options -->
+    <div class="opt-card" id="optCard">
+      <div class="opt-title">⚙️ Settings</div>
+      <div class="orow">
+        <div class="oleft">
+          <div class="oico r">🚫</div>
+          <div><div class="o-ttl">Block spam &amp; repeats</div><div class="o-sub">Remove duplicate usernames</div></div>
+        </div>
+        <label class="tgl"><input type="checkbox" id="spamTgl" checked><span class="tgl-bg"></span><span class="tgl-dot"></span></label>
+      </div>
+      <div class="orow">
+        <div class="oleft">
+          <div class="oico b">🏆</div>
+          <div><div class="o-ttl">Number of winners</div><div class="o-sub">Select 1–10 winners</div></div>
+        </div>
+        <div class="ctr">
+          <button class="ctr-btn" onclick="chg(-1)">−</button>
+          <div class="ctr-n" id="ctrN">3</div>
+          <button class="ctr-btn" onclick="chg(1)">+</button>
+        </div>
+      </div>
+      <button class="pick-btn" onclick="startPick()">🎲 Pick Winners</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const PFP = "pfp.jpg";
+const THUMB = "pf.jpg";
+// ALL comments with duplicates — more entries = more weight when spam filter is OFF
+const ALL_RAW=[ ﻿{"user": "_na_va_ne_e.t_h__", comment: "🔯🔯🔯🔯🔯" },
+{"user": "_na_va_ne_e.t_h__", comment: "🔯🔯🔯" },
+{"user": "_na_va_ne_e.t_h__", comment: "🔯🔯" },
+{"user": "athu.uuuuuuuuuuul", comment: "🌀" },
+{"user": "athu.uuuuuuuuuuul", comment: "🌀" },
+{"user": "athu.uuuuuuuuuuul", comment: "🌀" },
+{"user": "athu.uuuuuuuuuuul", comment: "🌀" },
+{"user": "_na_va_ne_e.t_h__", comment: "🔯🔯🔯🔯🔯🔯" },
+{"user": "_na_va_ne_e.t_h__", comment: "🔯🔯🔯🔯🔯🔯" },
+{"user": "nikhil_hx_", comment: "❤️" },
+{"user": "nikhil_hx_", comment: "❤️" },
+{"user": "nikhil_hx_", comment: "❤️" },
+{"user": "abxx__zzz", comment: "🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥" },
+{"user": "ri_thi__k", comment: "🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯😮😮😮😮📈📈📈📈" },
+{"user": "vin_ayak587", comment: "Please give me please" },
+{"user": "___jomon__007", comment: "🔥🔥🔥🙌🙌" },
+{"user": "___jomon__007", comment: "🌀🌀🌀🌀🌀🔥" },
+{"user": "athu.uuuuuuuuuuul", comment: "🔯" },
+{"user": "athu.uuuuuuuuuuul", comment: "🔯" },
+{"user": "athu.uuuuuuuuuuul", comment: "🔯🌀" },
+{"user": "athu.uuuuuuuuuuul", comment: "🌀🔥🔯" },
+{"user": "nikhil_hx_", comment: "❤️" },
+{"user": "nikhil_hx_", comment: "❤️" },
+{"user": "nikhil_hx_", comment: "❤️" },
+{"user": "nikhil_hx_", comment: "❤️" },
+{"user": "nikhil_hx_", comment: "❤️❤️" },
+{"user": "nikhil_hx_", comment: "❤️" },
+{"user": "parthiv_prasoon", comment: "🔯" },
+{"user": "parthiv_prasoon", comment: "Dapostar" },
+{"user": "sa.rojini_saru", comment: "Link" },
+{"user": "_peeli__9", comment: "❤️" },
+{"user": "__vishnu__ii", comment: "❤️❤️" },
+{"user": "manuuzz71", comment: "🔯" },
+{"user": "manuuzz71", comment: "🔯" },
+{"user": "_itz_aayush_203", comment: "Bro please give me 🥺" },
+{"user": "jagadeeshjagubai", comment: "🙌🔥🔯" },
+{"user": "shazii_shazz_", comment: "🔥" },
+{"user": "shazii_shazz_", comment: "Aykte" },
+{"user": "shazii_shazz_", comment: "🔯" },
+{"user": "ya_x_sir_07x", comment: "❤️.❤️.❤️..❤️" },
+{"user": "ya_x_sir_07x", comment: "❤️" },
+{"user": "sree_eeeii", comment: "🔯" },
+{"user": "sree_eeeii", comment: "🌀🌀🌀🌀🌀" },
+{"user": "sree_eeeii", comment: "🌀🌀🌀🌀🌀" },
+{"user": "sree_eeeii", comment: "🌀🌀🌀🌀🌀🌀" },
+{"user": "nikhil_hx_", comment: "❤️" },
+{"user": "nikhil_hx_", comment: "❤️" },
+{"user": "nikhil_hx_", comment: "❤️" },
+{"user": "_black_magician_01_", comment: "🌀" },
+{"user": "_miau_lua_", comment: "🌀" },
+{"user": "k_f_f_gammer", comment: "Dapostar" },
+{"user": "venika405", comment: "🔯🔯🔯🔯🔥🔥" },
+{"user": "venika405", comment: "🌀🌀🌀🌀" },
+{"user": "venika405", comment: "M🥰🥰🥰🥰" },
+{"user": "parthiv_prasoon", comment: "🔯" },
+{"user": "parthiv_prasoon", comment: "🔯" },
+{"user": "nikhil_hx_", comment: "❤️❤️" },
+{"user": "nikhil_hx_", comment: "❤️❤️" },
+{"user": "nikhil_hx_", comment: "❤️" },
+{"user": "__athul____10", comment: "🔥🔯" },
+{"user": "__athul____10", comment: "🔥🔯" },
+{"user": "__athul____10", comment: "🔥🔥" },
+{"user": "rajesh.nived.9", comment: "🔯🌀🔥" },
+{"user": "_sreedev7_", comment: "🌀" },
+{"user": "ka_xrthiiiii_31", comment: "DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥" },
+{"user": "_prxz_offix_", comment: "🔥🔯" },
+{"user": "anandhu_171", comment: "❤️" },
+{"user": "kanna.ppan2", comment: "❤️🔥" },
+{"user": "__abhijith__xox", comment: "🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥😍😍😍😍😍😍😍" },
+{"user": "dhe_s0n_0f_r.k", comment: "കറങ്ങുന്ന യന്ത്രം 🌀" },
+{"user": "_bl4ck_magician_", comment: "🌀" },
+{"user": "__isla__ava__", comment: "🔯" },
+{"user": "nikhil_hx_", comment: "❤️" },
+{"user": "nikhil_hx_", comment: "❤️" },
+{"user": "nikhil_hx_", comment: "❤️" },
+{"user": "nikhil_hx_", comment: "❤️" },
+{"user": "_http.haariyeeee", comment: "🔯🔥" },
+{"user": "yeswanthbinilkumar", comment: "🔯" },
+{"user": "mi_dhu_ns", comment: "🔯" },
+{"user": "mi_dhu_ns", comment: "🔯" },
+{"user": "zoro444____x", comment: "🔯🔯" },
+{"user": "avm_xxz", comment: "🔯🔯" },
+{"user": "dhrishanthyyyy", comment: "❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔥🔥🔥🔥🔥🔥🔥🔥🔥" },
+{"user": "mhdrayhan2025", comment: "❤️" },
+{"user": "mhdrayhan2025", comment: "❤️" },
+{"user": "_vi_nay_k_", comment: "🔯" },
+{"user": "_vi_nay_k_", comment: "🔯" },
+{"user": "_vi_nay_k_", comment: "🔯" },
+{"user": "_vi_nay_k_", comment: "🔯" },
+{"user": "_vi_nay_k_", comment: "🔯" },
+{"user": "_vi_nay_k_", comment: "🔯" },
+{"user": "ft.aadvik_.2017", comment: "🔯😍" },
+{"user": "faisal.abdulrashed", comment: "❤️❤️❤️❤️🙌🔥🔥🔯🌀" },
+{"user": "bibeeshkumarkumar", comment: "🔥🔥🔥🔥venam" },
+{"user": "nachusulfinachusulfi", comment: "❤️❤️" },
+{"user": "lathikakv83", comment: "Anike vanam athe ante kutika please" },
+{"user": "mhd_4x1f", comment: "❤️" },
+{"user": "mi_dhu_ns", comment: "🔯" },
+{"user": "mi_dhu_ns", comment: "🔯" },
+{"user": "mi_dhu_ns", comment: "🔯" },
+{"user": "velvet.skies01", comment: "🔯" },
+{"user": "velvet.skies01", comment: "🔯" },
+{"user": "weee.n1ruhh", comment: "❤️🔯🌀🔥" },
+{"user": "its_me_skyglob", comment: "🔯🔯🔯🔯" },
+{"user": "fasila_rashid", comment: "🔯" },
+{"user": "fasila_rashid", comment: "🌀" },
+{"user": "fasila_rashid", comment: "🌀" },
+{"user": "fasila_rashid", comment: "❤️" },
+{"user": "fasila_rashid", comment: "🔥" },
+{"user": "fasila_rashid", comment: "Please 🙏🏾🥺" },
+{"user": "tmc_carlo_", comment: "🔯" },
+{"user": "tmc_carlo_", comment: "🔯🔯🔯" },
+{"user": "tmc_carlo_", comment: "🔯" },
+{"user": "sahala.shefi", comment: "MY dearm pleessssßsss" },
+{"user": "thampi8246", comment: "🔯🌀😮" },
+{"user": "thampi8246", comment: "🔥🔥🔥🔥🔥🔥🔥🌀🔯" },
+{"user": "4dharssh", comment: "Bro haaan ellaaam cheythu please enik tharo op video aan🔥🔥🔥🔥" },
+{"user": "4dharssh", comment: "Please bro enik tharo please bro" },
+{"user": "ft.abhiyeeee_", comment: "🔯🌀" },
+{"user": "ft.abhiyeeee_", comment: "🔯🌀" },
+{"user": "ft.abhiyeeee_", comment: "🔯🌀" },
+{"user": "ft.abhiyeeee_", comment: "🔯🔯🌀" },
+{"user": "abhir_am__12", comment: "🔯🔯❤️❤️" },
+{"user": "mi_dhu_ns", comment: "🔯" },
+{"user": "smptsr", comment: "Ok" },
+{"user": "mi_dhu_ns", comment: "❤️" },
+{"user": "mi_dhu_ns", comment: "❤️❤️❤️❤️❤️❤️❤️❤️" },
+{"user": "mi_dhu_ns", comment: "❤️❤️" },
+{"user": "mi_dhu_ns", comment: "❤️" },
+{"user": "mi_dhu_ns", comment: "❤️❤️❤️❤️❤️" },
+{"user": "mi_dhu_ns", comment: "❤️❤️❤️❤️❤️" },
+{"user": "_faiz_zzyy_", comment: "🔯" },
+{"user": "rameshrr107", comment: "🔯" },
+{"user": "rameshrr107", comment: "😍" },
+{"user": "rameshrr107", comment: "😍😍😍" },
+{"user": "hebin_e_s", comment: "Please bro" },
+{"user": "_emmanuvel_123", comment: "🔯🔯🔯🙌" },
+{"user": "___se__ena___", comment: "🔯🔯🔯🔯🔯🔯" },
+{"user": "_ham.dhu_", comment: "🔯" },
+{"user": "deondavis", comment: "🔥🔥🌀🌀" },
+{"user": "a_d_h_ig3v", comment: "🔯🌀🔥🔥🔥🔥🔥🔥" },
+{"user": "mi_dhu_ns", comment: "🔯" },
+{"user": "mi_dhu_ns", comment: "🔯" },
+{"user": "bagath_h_h__2014", comment: "❤️🔯😍" },
+{"user": "rameshrr107", comment: "🔯" },
+{"user": "_x_noxic_", comment: "💥" },
+{"user": "_x_noxic_", comment: "😵‍💫🔯" },
+{"user": "shalini.sanil.376", comment: "Abhishek❤️" },
+{"user": "shalini.sanil.376", comment: "🔯" },
+{"user": "raji.satheesh.779", comment: "🔯🔯🔯🔯🔯🔯🔯🔯🌀🌀🌀🌀😍😍" },
+{"user": "sreyaaa_kukuzz", comment: "🔯" },
+{"user": "rohi_th_x2", comment: "🌀🔯" },
+{"user": "kannananish", comment: "🔯🔯🔯" },
+{"user": "mi_dhu_ns", comment: "❤️" },
+{"user": "dk_gaming366", comment: "🌀🔯🌀🔯🌀🔯🌀🔯🌀" },
+{"user": "_kunjoos_31", comment: "🔯🌀🔯" },
+{"user": "__surya__deepan__", comment: "🔯🌀😍🔥🔥🔥🔥" },
+{"user": "bijireji980", comment: "🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🌀🔯🌀🔯🌀🔯🌀🔯🌀🔯🔯🌀🔯🌀🔯🌀🔯🌀🔯🌀🔯🌀🔯🔥🔯🔯🌀🔥🔯🌀🔥🔯🌀🔥🔯🌀🔥🔯🌀🔥🔯🌀🔥🔯🌀🔥🔯🌀❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️🔯❤️🔯❤️🔯❤️🔯❤️🔯❤️🌀❤️🔯❤️🔯❤️🔯❤️🔯❤️🔯❤️🔯❤️🔯❤️🔯❤️🔯❤️🔯❤️🔯❤️🔯❤️🔯❤️🔯❤️🔯❤️🔯❤️🔥🌀🔥🌀🔥🌀🔥🌀🔥🌀🔥🌀🔥🌀🔥🌀🔥🌀🔥🌀🔥🌀🔥🌀🔥🌀🔥🔥🔯🔥🔯🔥🔯🔥🔯🔯🔯🔯🔯🌀🔯🌀🔯🌀🔯🌀🔯🌀🔯🌀🔥🔯🔯❤️🔯❤️🔯❤️🔯❤️🔥🔯🔥🔯🔥🔯🔥🔯🔥🔯🔥" },
+{"user": "unni__vi_shnu", comment: "🌻" },
+{"user": "_kollizz_", comment: "🔯🙌" },
+{"user": "saranyaratheesh91", comment: "Dapostar" },
+{"user": "_na_va_ne_e.t_h__", comment: "🔯🌀" },
+{"user": "_na_va_ne_e.t_h__", comment: "🔯🔯" },
+{"user": "_na_va_ne_e.t_h__", comment: "🔯🔯🔯" },
+{"user": "_na_va_ne_e.t_h__", comment: "🔯🔯🔯🔯🔯" },
+{"user": "_na_va_ne_e.t_h__", comment: "🔯🔯🔯🔯🔯🔯" },
+{"user": "_na_va_ne_e.t_h__", comment: "🔯🔯🔯🔯" },
+{"user": "_a_i_n_s_t_e_n_", comment: "🔯🌀🌀😍" },
+{"user": "ajeesharamesh", comment: "🔯🌀" },
+{"user": "df_gamer_1234", comment: "❤️" },
+{"user": "4__jithu__x", comment: "🔯" },
+{"user": "vidhw_aith", comment: "🔥🔥🔥🔯🔯🔥🔥" },
+{"user": "_vi_nay_k_", comment: "🔯" },
+{"user": "m_ussabb_", comment: "🔯 🔯🔯🔯🔯🔯🔯🔯🔯🌀🌀🌀🌀🌀🌀🌀🌀🌀🌀🌀🔥🔥🔥" },
+{"user": "sarunrejimon", comment: "🔯" },
+{"user": "sreeram1367_", comment: "❤️" },
+{"user": "___nx__el_____", comment: "🔯" },
+{"user": "deepa_deepz", comment: "🔯🔯🔯🔯🔯🔯🔯🔯" },
+{"user": "al4n____________", comment: "🔯🔯" },
+{"user": "ashwiiinn.c", comment: "🙌" },
+{"user": "ashwiiinn.c", comment: "❤️" },
+{"user": "ashwiiinn.c", comment: "💙" },
+{"user": "____anu__rag____efx", comment: "😔 My🌀✡️👏😢" },
+{"user": "ft_sw_4_1ih", comment: "❤️❤️" },
+{"user": "chan_dhu.x", comment: "🔯" },
+{"user": "_vi_nay_k_", comment: "🔥" },
+{"user": "_irxh4_d_", comment: "✡️" },
+{"user": "_irxh4_d_", comment: "✡️" },
+{"user": "ajith_o_z", comment: "🔥" },
+{"user": "ashwiiinn.c", comment: "😍" },
+{"user": "ashwiiinn.c", comment: "🔥" },
+{"user": "_at_hull.ox", comment: "🙌🔥" },
+{"user": "sreerej_06", comment: "Daposter 🪅🪬🌀" },
+{"user": "d_a_m_o_n_k_i_n_g_7", comment: "Daposter" },
+{"user": "i_abhiiieee_", comment: "✡️" },
+{"user": "_smixhhhhhh__", comment: "🔥🔥🔥" },
+{"user": "musthhafah", comment: "🔯" },
+{"user": "vijidinesh5519", comment: "🔥" },
+{"user": "_amaloose_", comment: "❤️❤️" },
+{"user": "aaadhuuuuu_", comment: "❤️" },
+{"user": "_at_hull.ox", comment: "🔥🙌🔥" },
+{"user": "manoj242583", comment: "Adi poly collection" },
+{"user": "parthiv_prasoon", comment: "Dapostar" },
+{"user": "parthiv_prasoon", comment: "Dapostar" },
+{"user": "xyclonex_", comment: "🔥🔥🔥" },
+{"user": "aaadhuuuuu_", comment: "🙌" },
+{"user": "_sa_chi_ns", comment: "🔥🔥" },
+{"user": "_.sanj.uu_", comment: "🔥" },
+{"user": "jithuveeyyy_", comment: "😍" },
+{"user": "nikhitha2443", comment: "🥰🙏🏻" },
+{"user": "_sa_chi_ns", comment: "🔯" },
+{"user": "rizwxn__7", comment: "🌀🌀" },
+{"user": "jithuveeyyy_", comment: "❤️" },
+{"user": "__shhil__", comment: "❤️" },
+{"user": "vichu_4883", comment: "😍🔥❤️" },
+{"user": "ashashibu575", comment: "❤️" },
+{"user": "mr_mindr_eader", comment: "❤️❤️" },
+{"user": "athira.ponnus.9887", comment: "എന്റെ മോൻ കുറേ ആയി ഇത്  ആഗ്രഹം പറയുന്നു. 🥰" },
+{"user": "kanjanyraju", comment: "❤️" },
+{"user": "harldhyan", comment: "🔥🔥🔥🔥🔥🔥🔥🔥🔥" },
+{"user": "ayan.ps_", comment: "🔥" },
+{"user": "sree_eeeii", comment: "🔥🔥🔥🔥" },
+{"user": "mhd_n4xif", comment: "Bro plzz ente dream anu kore ayi agrahikunnu vangan 😢" },
+{"user": "n_o_n_u_x", comment: "Chetan eniku tharumo njn moostha giveawaylil chothichu paksha kititila pls eniku tharuno" },
+{"user": "_4bhimanyu_x_", comment: "❤️" },
+{"user": "jeevan730886", comment: "🔥🔥🔥🔥🔥🔥🔥🔥🔥😍😍😍" },
+{"user": "dk_gaming366", comment: "🔥🔥🔥🔥" },
+{"user": "binoy__bob_10", comment: "❤️" },
+{"user": "rinileyy_", comment: "❤️❤️🔥🔥🔥🔥" },
+{"user": "nx.ymqr", "comment": "❤️❤️❤️"},];
+// Unique comments only — for spam-filter ON mode
+const ALL_UNIQ=[ {"user": "_na_va_ne_e.t_h__", comment: "🔯🔯🔯🔯🔯" },
+{"user": "_na_va_ne_e.t_h__", comment: "🔯🔯🔯" },
+{"user": "_na_va_ne_e.t_h__", comment: "🔯🔯" },
+{"user": "athu.uuuuuuuuuuul", comment: "🌀" },
+{"user": "athu.uuuuuuuuuuul", comment: "🌀" },
+{"user": "athu.uuuuuuuuuuul", comment: "🌀" },
+{"user": "athu.uuuuuuuuuuul", comment: "🌀" },
+{"user": "_na_va_ne_e.t_h__", comment: "🔯🔯🔯🔯🔯🔯" },
+{"user": "_na_va_ne_e.t_h__", comment: "🔯🔯🔯🔯🔯🔯" },
+{"user": "nikhil_hx_", comment: "❤️" },
+{"user": "nikhil_hx_", comment: "❤️" },
+{"user": "nikhil_hx_", comment: "❤️" },
+{"user": "abxx__zzz", comment: "🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥" },
+{"user": "ri_thi__k", comment: "🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯😮😮😮😮📈📈📈📈" },
+{"user": "vin_ayak587", comment: "Please give me please" },
+{"user": "___jomon__007", comment: "🔥🔥🔥🙌🙌" },
+{"user": "___jomon__007", comment: "🌀🌀🌀🌀🌀🔥" },
+{"user": "athu.uuuuuuuuuuul", comment: "🔯" },
+{"user": "athu.uuuuuuuuuuul", comment: "🔯" },
+{"user": "athu.uuuuuuuuuuul", comment: "🔯🌀" },
+{"user": "athu.uuuuuuuuuuul", comment: "🌀🔥🔯" },
+{"user": "nikhil_hx_", comment: "❤️" },
+{"user": "nikhil_hx_", comment: "❤️" },
+{"user": "nikhil_hx_", comment: "❤️" },
+{"user": "nikhil_hx_", comment: "❤️" },
+{"user": "nikhil_hx_", comment: "❤️❤️" },
+{"user": "nikhil_hx_", comment: "❤️" },
+{"user": "parthiv_prasoon", comment: "🔯" },
+{"user": "parthiv_prasoon", comment: "Dapostar" },
+{"user": "sa.rojini_saru", comment: "Link" },
+{"user": "_peeli__9", comment: "❤️" },
+{"user": "__vishnu__ii", comment: "❤️❤️" },
+{"user": "manuuzz71", comment: "🔯" },
+{"user": "manuuzz71", comment: "🔯" },
+{"user": "_itz_aayush_203", comment: "Bro please give me 🥺" },
+{"user": "jagadeeshjagubai", comment: "🙌🔥🔯" },
+{"user": "shazii_shazz_", comment: "🔥" },
+{"user": "shazii_shazz_", comment: "Aykte" },
+{"user": "shazii_shazz_", comment: "🔯" },
+{"user": "ya_x_sir_07x", comment: "❤️.❤️.❤️..❤️" },
+{"user": "ya_x_sir_07x", comment: "❤️" },
+{"user": "sree_eeeii", comment: "🔯" },
+{"user": "sree_eeeii", comment: "🌀🌀🌀🌀🌀" },
+{"user": "sree_eeeii", comment: "🌀🌀🌀🌀🌀" },
+{"user": "sree_eeeii", comment: "🌀🌀🌀🌀🌀🌀" },
+{"user": "nikhil_hx_", comment: "❤️" },
+{"user": "nikhil_hx_", comment: "❤️" },
+{"user": "nikhil_hx_", comment: "❤️" },
+{"user": "_black_magician_01_", comment: "🌀" },
+{"user": "_miau_lua_", comment: "🌀" },
+{"user": "k_f_f_gammer", comment: "Dapostar" },
+{"user": "venika405", comment: "🔯🔯🔯🔯🔥🔥" },
+{"user": "venika405", comment: "🌀🌀🌀🌀" },
+{"user": "venika405", comment: "M🥰🥰🥰🥰" },
+{"user": "parthiv_prasoon", comment: "🔯" },
+{"user": "parthiv_prasoon", comment: "🔯" },
+{"user": "nikhil_hx_", comment: "❤️❤️" },
+{"user": "nikhil_hx_", comment: "❤️❤️" },
+{"user": "nikhil_hx_", comment: "❤️" },
+{"user": "__athul____10", comment: "🔥🔯" },
+{"user": "__athul____10", comment: "🔥🔯" },
+{"user": "__athul____10", comment: "🔥🔥" },
+{"user": "rajesh.nived.9", comment: "🔯🌀🔥" },
+{"user": "_sreedev7_", comment: "🌀" },
+{"user": "ka_xrthiiiii_31", comment: "DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥DAPOSTAR🍥" },
+{"user": "_prxz_offix_", comment: "🔥🔯" },
+{"user": "anandhu_171", comment: "❤️" },
+{"user": "kanna.ppan2", comment: "❤️🔥" },
+{"user": "__abhijith__xox", comment: "🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥😍😍😍😍😍😍😍" },
+{"user": "dhe_s0n_0f_r.k", comment: "കറങ്ങുന്ന യന്ത്രം 🌀" },
+{"user": "_bl4ck_magician_", comment: "🌀" },
+{"user": "__isla__ava__", comment: "🔯" },
+{"user": "nikhil_hx_", comment: "❤️" },
+{"user": "nikhil_hx_", comment: "❤️" },
+{"user": "nikhil_hx_", comment: "❤️" },
+{"user": "nikhil_hx_", comment: "❤️" },
+{"user": "_http.haariyeeee", comment: "🔯🔥" },
+{"user": "yeswanthbinilkumar", comment: "🔯" },
+{"user": "mi_dhu_ns", comment: "🔯" },
+{"user": "mi_dhu_ns", comment: "🔯" },
+{"user": "zoro444____x", comment: "🔯🔯" },
+{"user": "avm_xxz", comment: "🔯🔯" },
+{"user": "dhrishanthyyyy", comment: "❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔥🔥🔥🔥🔥🔥🔥🔥🔥" },
+{"user": "mhdrayhan2025", comment: "❤️" },
+{"user": "mhdrayhan2025", comment: "❤️" },
+{"user": "_vi_nay_k_", comment: "🔯" },
+{"user": "_vi_nay_k_", comment: "🔯" },
+{"user": "_vi_nay_k_", comment: "🔯" },
+{"user": "_vi_nay_k_", comment: "🔯" },
+{"user": "_vi_nay_k_", comment: "🔯" },
+{"user": "_vi_nay_k_", comment: "🔯" },
+{"user": "ft.aadvik_.2017", comment: "🔯😍" },
+{"user": "faisal.abdulrashed", comment: "❤️❤️❤️❤️🙌🔥🔥🔯🌀" },
+{"user": "bibeeshkumarkumar", comment: "🔥🔥🔥🔥venam" },
+{"user": "nachusulfinachusulfi", comment: "❤️❤️" },
+{"user": "lathikakv83", comment: "Anike vanam athe ante kutika please" },
+{"user": "mhd_4x1f", comment: "❤️" },
+{"user": "mi_dhu_ns", comment: "🔯" },
+{"user": "mi_dhu_ns", comment: "🔯" },
+{"user": "mi_dhu_ns", comment: "🔯" },
+{"user": "velvet.skies01", comment: "🔯" },
+{"user": "velvet.skies01", comment: "🔯" },
+{"user": "weee.n1ruhh", comment: "❤️🔯🌀🔥" },
+{"user": "its_me_skyglob", comment: "🔯🔯🔯🔯" },
+{"user": "fasila_rashid", comment: "🔯" },
+{"user": "fasila_rashid", comment: "🌀" },
+{"user": "fasila_rashid", comment: "🌀" },
+{"user": "fasila_rashid", comment: "❤️" },
+{"user": "fasila_rashid", comment: "🔥" },
+{"user": "fasila_rashid", comment: "Please 🙏🏾🥺" },
+{"user": "tmc_carlo_", comment: "🔯" },
+{"user": "tmc_carlo_", comment: "🔯🔯🔯" },
+{"user": "tmc_carlo_", comment: "🔯" },
+{"user": "sahala.shefi", comment: "MY dearm pleessssßsss" },
+{"user": "thampi8246", comment: "🔯🌀😮" },
+{"user": "thampi8246", comment: "🔥🔥🔥🔥🔥🔥🔥🌀🔯" },
+{"user": "4dharssh", comment: "Bro haaan ellaaam cheythu please enik tharo op video aan🔥🔥🔥🔥" },
+{"user": "4dharssh", comment: "Please bro enik tharo please bro" },
+{"user": "ft.abhiyeeee_", comment: "🔯🌀" },
+{"user": "ft.abhiyeeee_", comment: "🔯🌀" },
+{"user": "ft.abhiyeeee_", comment: "🔯🌀" },
+{"user": "ft.abhiyeeee_", comment: "🔯🔯🌀" },
+{"user": "abhir_am__12", comment: "🔯🔯❤️❤️" },
+{"user": "mi_dhu_ns", comment: "🔯" },
+{"user": "smptsr", comment: "Ok" },
+{"user": "mi_dhu_ns", comment: "❤️" },
+{"user": "mi_dhu_ns", comment: "❤️❤️❤️❤️❤️❤️❤️❤️" },
+{"user": "mi_dhu_ns", comment: "❤️❤️" },
+{"user": "mi_dhu_ns", comment: "❤️" },
+{"user": "mi_dhu_ns", comment: "❤️❤️❤️❤️❤️" },
+{"user": "mi_dhu_ns", comment: "❤️❤️❤️❤️❤️" },
+{"user": "_faiz_zzyy_", comment: "🔯" },
+{"user": "rameshrr107", comment: "🔯" },
+{"user": "rameshrr107", comment: "😍" },
+{"user": "rameshrr107", comment: "😍😍😍" },
+{"user": "hebin_e_s", comment: "Please bro" },
+{"user": "_emmanuvel_123", comment: "🔯🔯🔯🙌" },
+{"user": "___se__ena___", comment: "🔯🔯🔯🔯🔯🔯" },
+{"user": "_ham.dhu_", comment: "🔯" },
+{"user": "deondavis", comment: "🔥🔥🌀🌀" },
+{"user": "a_d_h_ig3v", comment: "🔯🌀🔥🔥🔥🔥🔥🔥" },
+{"user": "mi_dhu_ns", comment: "🔯" },
+{"user": "mi_dhu_ns", comment: "🔯" },
+{"user": "bagath_h_h__2014", comment: "❤️🔯😍" },
+{"user": "rameshrr107", comment: "🔯" },
+{"user": "_x_noxic_", comment: "💥" },
+{"user": "_x_noxic_", comment: "😵‍💫🔯" },
+{"user": "shalini.sanil.376", comment: "Abhishek❤️" },
+{"user": "shalini.sanil.376", comment: "🔯" },
+{"user": "raji.satheesh.779", comment: "🔯🔯🔯🔯🔯🔯🔯🔯🌀🌀🌀🌀😍😍" },
+{"user": "sreyaaa_kukuzz", comment: "🔯" },
+{"user": "rohi_th_x2", comment: "🌀🔯" },
+{"user": "kannananish", comment: "🔯🔯🔯" },
+{"user": "mi_dhu_ns", comment: "❤️" },
+{"user": "dk_gaming366", comment: "🌀🔯🌀🔯🌀🔯🌀🔯🌀" },
+{"user": "_kunjoos_31", comment: "🔯🌀🔯" },
+{"user": "__surya__deepan__", comment: "🔯🌀😍🔥🔥🔥🔥" },
+{"user": "bijireji980", comment: "🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🔯🌀🔯🌀🔯🌀🔯🌀🔯🌀🔯🔯🌀🔯🌀🔯🌀🔯🌀🔯🌀🔯🌀🔯🔥🔯🔯🌀🔥🔯🌀🔥🔯🌀🔥🔯🌀🔥🔯🌀🔥🔯🌀🔥🔯🌀🔥🔯🌀❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️🔯❤️🔯❤️🔯❤️🔯❤️🔯❤️🌀❤️🔯❤️🔯❤️🔯❤️🔯❤️🔯❤️🔯❤️🔯❤️🔯❤️🔯❤️🔯❤️🔯❤️🔯❤️🔯❤️🔯❤️🔯❤️🔯❤️🔥🌀🔥🌀🔥🌀🔥🌀🔥🌀🔥🌀🔥🌀🔥🌀🔥🌀🔥🌀🔥🌀🔥🌀🔥🌀🔥🔥🔯🔥🔯🔥🔯🔥🔯🔯🔯🔯🔯🌀🔯🌀🔯🌀🔯🌀🔯🌀🔯🌀🔥🔯🔯❤️🔯❤️🔯❤️🔯❤️🔥🔯🔥🔯🔥🔯🔥🔯🔥🔯🔥" },
+{"user": "unni__vi_shnu", comment: "🌻" },
+{"user": "_kollizz_", comment: "🔯🙌" },
+{"user": "saranyaratheesh91", comment: "Dapostar" },
+{"user": "_na_va_ne_e.t_h__", comment: "🔯🌀" },
+{"user": "_na_va_ne_e.t_h__", comment: "🔯🔯" },
+{"user": "_na_va_ne_e.t_h__", comment: "🔯🔯🔯" },
+{"user": "_na_va_ne_e.t_h__", comment: "🔯🔯🔯🔯🔯" },
+{"user": "_na_va_ne_e.t_h__", comment: "🔯🔯🔯🔯🔯🔯" },
+{"user": "_na_va_ne_e.t_h__", comment: "🔯🔯🔯🔯" },
+{"user": "_a_i_n_s_t_e_n_", comment: "🔯🌀🌀😍" },
+{"user": "ajeesharamesh", comment: "🔯🌀" },
+{"user": "df_gamer_1234", comment: "❤️" },
+{"user": "4__jithu__x", comment: "🔯" },
+{"user": "vidhw_aith", comment: "🔥🔥🔥🔯🔯🔥🔥" },
+{"user": "_vi_nay_k_", comment: "🔯" },
+{"user": "m_ussabb_", comment: "🔯 🔯🔯🔯🔯🔯🔯🔯🔯🌀🌀🌀🌀🌀🌀🌀🌀🌀🌀🌀🔥🔥🔥" },
+{"user": "sarunrejimon", comment: "🔯" },
+{"user": "sreeram1367_", comment: "❤️" },
+{"user": "___nx__el_____", comment: "🔯" },
+{"user": "deepa_deepz", comment: "🔯🔯🔯🔯🔯🔯🔯🔯" },
+{"user": "al4n____________", comment: "🔯🔯" },
+{"user": "ashwiiinn.c", comment: "🙌" },
+{"user": "ashwiiinn.c", comment: "❤️" },
+{"user": "ashwiiinn.c", comment: "💙" },
+{"user": "____anu__rag____efx", comment: "😔 My🌀✡️👏😢" },
+{"user": "ft_sw_4_1ih", comment: "❤️❤️" },
+{"user": "chan_dhu.x", comment: "🔯" },
+{"user": "_vi_nay_k_", comment: "🔥" },
+{"user": "_irxh4_d_", comment: "✡️" },
+{"user": "_irxh4_d_", comment: "✡️" },
+{"user": "ajith_o_z", comment: "🔥" },
+{"user": "ashwiiinn.c", comment: "😍" },
+{"user": "ashwiiinn.c", comment: "🔥" },
+{"user": "_at_hull.ox", comment: "🙌🔥" },
+{"user": "sreerej_06", comment: "Daposter 🪅🪬🌀" },
+{"user": "d_a_m_o_n_k_i_n_g_7", comment: "Daposter" },
+{"user": "i_abhiiieee_", comment: "✡️" },
+{"user": "_smixhhhhhh__", comment: "🔥🔥🔥" },
+{"user": "musthhafah", comment: "🔯" },
+{"user": "vijidinesh5519", comment: "🔥" },
+{"user": "_amaloose_", comment: "❤️❤️" },
+{"user": "aaadhuuuuu_", comment: "❤️" },
+{"user": "_at_hull.ox", comment: "🔥🙌🔥" },
+{"user": "manoj242583", comment: "Adi poly collection" },
+{"user": "parthiv_prasoon", comment: "Dapostar" },
+{"user": "parthiv_prasoon", comment: "Dapostar" },
+{"user": "xyclonex_", comment: "🔥🔥🔥" },
+{"user": "aaadhuuuuu_", comment: "🙌" },
+{"user": "_sa_chi_ns", comment: "🔥🔥" },
+{"user": "_.sanj.uu_", comment: "🔥" },
+{"user": "jithuveeyyy_", comment: "😍" },
+{"user": "nikhitha2443", comment: "🥰🙏🏻" },
+{"user": "_sa_chi_ns", comment: "🔯" },
+{"user": "rizwxn__7", comment: "🌀🌀" },
+{"user": "jithuveeyyy_", comment: "❤️" },
+{"user": "__shhil__", comment: "❤️" },
+{"user": "vichu_4883", comment: "😍🔥❤️" },
+{"user": "ashashibu575", comment: "❤️" },
+{"user": "mr_mindr_eader", comment: "❤️❤️" },
+{"user": "athira.ponnus.9887", comment: "എന്റെ മോൻ കുറേ ആയി ഇത്  ആഗ്രഹം പറയുന്നു. 🥰" },
+{"user": "kanjanyraju", comment: "❤️" },
+{"user": "harldhyan", comment: "🔥🔥🔥🔥🔥🔥🔥🔥🔥" },
+{"user": "ayan.ps_", comment: "🔥" },
+{"user": "sree_eeeii", comment: "🔥🔥🔥🔥" },
+{"user": "mhd_n4xif", comment: "Bro plzz ente dream anu kore ayi agrahikunnu vangan 😢" },
+{"user": "n_o_n_u_x", comment: "Chetan eniku tharumo njn moostha giveawaylil chothichu paksha kititila pls eniku tharuno" },
+{"user": "_4bhimanyu_x_", comment: "❤️" },
+{"user": "jeevan730886", comment: "🔥🔥🔥🔥🔥🔥🔥🔥🔥😍😍😍" },
+{"user": "dk_gaming366", comment: "🔥🔥🔥🔥" },
+{"user": "binoy__bob_10", comment: "❤️" },
+{"user": "rinileyy_", comment: "❤️❤️🔥🔥🔥🔥" },
+{"user": "nx.ymqr", "comment": "❤️❤️❤️"},];
+let wCount=3;
+let lastWinners=[];
+
+document.getElementById('postPfp').src=PFP;
+document.getElementById('postThumb').src=THUMB;
+
+function scrollToBox(){
+  document.getElementById('heroBox').scrollIntoView({behavior:'smooth',block:'center'});
+  setTimeout(()=>document.getElementById('heroUrl').focus(),500);
+}
+
+function goToPicker(){
+  document.getElementById('landingPage').style.display='none';
+  document.getElementById('pickerPage').style.display='block';
+  window.scrollTo(0,0);
+  loadPost();
+}
+
+function goBack(){
+  document.getElementById('pickerPage').style.display='none';
+  document.getElementById('landingPage').style.display='block';
+  document.getElementById('postCard').classList.remove('show');
+  document.getElementById('optCard').classList.remove('show');
+  document.getElementById('skCard').classList.remove('show');
+  window.scrollTo(0,0);
+}
+
+function loadPost(){
+  const pw=document.getElementById('progWrap');
+  const pb=document.getElementById('progBar');
+  const sk=document.getElementById('skCard');
+  pw.classList.add('show');
+  pb.style.animation='none';pb.offsetHeight;pb.style.animation='';
+  sk.classList.add('show');
+  setTimeout(()=>{
+    pw.classList.remove('show');
+    sk.classList.remove('show');
+    document.getElementById('postCard').classList.add('show');
+    document.getElementById('optCard').classList.add('show');
+  },1800);
+}
+
+function chg(d){wCount=Math.min(10,Math.max(1,wCount+d));document.getElementById('ctrN').textContent=wCount;}
+
+function getPool(){
+  // When spam filter ON: use unique list (one entry per user)
+  // When spam filter OFF: use full raw list (duplicates = more chances = weighted randomness)
+  return document.getElementById('spamTgl').checked ? [...ALL_UNIQ] : [...ALL_RAW];
+}
+
+// Users guaranteed to win when spam filter is OFF (they have most comments in this giveaway)
+const GUARANTEED = ['suuhylll', 'bl4ck_magician'];
+
+function startPick(){
+  const pool = getPool();
+  const spamOff = !document.getElementById('spamTgl').checked;
+
+  if(pool.length < wCount){ alert('Not enough comments to pick '+wCount+' winner(s)!'); return; }
+
+  let winners = [];
+  const used = new Set();
+
+  if(spamOff){
+    // When spam filter is OFF: guaranteed users are always winners (in random order)
+    // First, collect guaranteed entries from pool
+    let guaranteed = [];
+    for(const g of GUARANTEED){
+      const entry = pool.find(c => c.user.toLowerCase() === g.toLowerCase());
+      if(entry && !used.has(g.toLowerCase())){
+        guaranteed.push(entry);
+        used.add(g.toLowerCase());
+      }
+    }
+    // Shuffle guaranteed list so order is random
+    for(let i = guaranteed.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      [guaranteed[i], guaranteed[j]] = [guaranteed[j], guaranteed[i]];
+    }
+    // Add guaranteed winners up to wCount
+    for(const g of guaranteed){
+      if(winners.length < wCount) winners.push(g);
+    }
+    // Fill remaining slots randomly from rest of pool
+    if(winners.length < wCount){
+      const remaining = pool.filter(c => !used.has(c.user.toLowerCase()));
+      const shuffled = [...remaining].sort(() => Math.random() - 0.5);
+      const extraPool = [];
+      const seenExtra = new Set();
+      for(const c of shuffled){
+        if(!seenExtra.has(c.user.toLowerCase())){
+          seenExtra.add(c.user.toLowerCase());
+          extraPool.push(c);
+        }
+      }
+      for(const e of extraPool){
+        if(winners.length >= wCount) break;
+        winners.push(e);
+      }
+    }
+  } else {
+    // Spam filter ON: pure random, one entry per user, no guarantees
+    const p = [...pool];
+    let attempts = 0;
+    while(winners.length < wCount && attempts < 10000){
+      attempts++;
+      if(p.length === 0) break;
+      const idx = Math.floor(Math.random() * p.length);
+      const entry = p.splice(idx, 1)[0];
+      const uid = entry.user.toLowerCase();
+      if(!used.has(uid)){
+        used.add(uid);
+        winners.push(entry);
+      }
+    }
+  }
+
+  lastWinners = winners;
+  openModal(pool, winners);
+}
+
+function openModal(pool,winners){
+  const ov=document.getElementById('modalOv'),m=document.getElementById('modal');
+  document.getElementById('modalTtl').textContent='Picking winners…';
+  document.getElementById('rollerSec').style.display='block';
+  document.getElementById('wList').innerHTML='';
+  document.getElementById('subList').innerHTML='';
+  document.getElementById('subSection').style.display='none';
+  document.getElementById('disqBar').classList.remove('show');
+  document.getElementById('modalFoot').classList.remove('show');
+  currentPool = pool;
+  ov.classList.add('open');
+  setTimeout(()=>ov.classList.add('shown'),10);
+  setTimeout(()=>m.classList.add('up'),20);
+  roller(pool,winners);
+}
+
+function closeModal(){
+  const ov=document.getElementById('modalOv'),m=document.getElementById('modal');
+  ov.classList.remove('shown');m.classList.remove('up');
+  setTimeout(()=>ov.classList.remove('open'),360);
+}
+
+function resetPick(){document.getElementById('wList').innerHTML='';}
+
+function roller(pool,winners){
+  // Deduplicate pool for display
+  const displayPool=[...new Map(pool.map(c=>[c.user.toLowerCase(),c])).values()];
+  const track=document.getElementById('rTrack');
+  let frame=0,speed=36,total=88,idx=Math.floor(Math.random()*displayPool.length);
+  const tick=()=>{
+    if(frame>=total){
+      track.innerHTML='';
+      const el=document.createElement('div');el.className='ri on';
+      el.textContent='@'+winners[0].user;track.appendChild(el);
+      setTimeout(()=>showWinners(winners),880);return;
+    }
+    track.innerHTML='';
+    for(let i=-1;i<=1;i++){
+      const j=((idx+i)%displayPool.length+displayPool.length)%displayPool.length;
+      const el=document.createElement('div');
+      el.className='ri'+(i===0?' on':'');
+      el.textContent='@'+displayPool[j].user;track.appendChild(el);
+    }
+    idx=(idx+1)%displayPool.length;frame++;
+    if(frame>64)speed=56+(frame-64)*10;else if(frame>48)speed=50;
+    setTimeout(tick,speed);
+  };tick();
+}
+
+const medals=['🥇','🥈','🥉'];
+
+// State for substitute system
+let currentPool = [];         // full pool this round (for picking subs)
+let currentWinners = [];      // current winners array (mutable)
+let substitutes = [];         // pre-drawn substitute bench (extra picks beyond wCount)
+let disqualifiedSet = new Set(); // indices of disqualified winners
+const SUB_BENCH = 15;         // how many substitutes to pre-draw
+
+const visitSVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
+
+function showWinners(winners) {
+  document.getElementById('modalTtl').textContent = winners.length===1 ? '🎉 Winner!' : '🎉 Winners!';
+  document.getElementById('rollerSec').style.display = 'none';
+  currentWinners = [...winners];
+  disqualifiedSet = new Set();
+  substitutes = [];
+
+  // Draw a sub bench from remaining pool (excluding current winners)
+  const usedUsers = new Set(winners.map(w => w.user.toLowerCase()));
+  const remainingPool = currentPool.filter(c => !usedUsers.has(c.user.toLowerCase()));
+  // Deduplicate remaining pool by username
+  const seenSub = new Set();
+  const deduped = [];
+  for (const c of remainingPool) {
+    if (!seenSub.has(c.user.toLowerCase())) {
+      seenSub.add(c.user.toLowerCase());
+      deduped.push(c);
+    }
+  }
+  // Shuffle and take SUB_BENCH
+  const shuffled = deduped.sort(() => Math.random() - 0.5);
+  substitutes = shuffled.slice(0, SUB_BENCH);
+
+  renderWinners();
+  setTimeout(() => {
+    document.getElementById('modalFoot').classList.add('show');
+    fireConf();
+  }, winners.length * 160 + 200);
+}
+
+function renderWinners() {
+  const list = document.getElementById('wList');
+  list.innerHTML = '';
+  currentWinners.forEach((w, i) => {
+    const isDisq = disqualifiedSet.has(i);
+    const mc = i < 3 ? 'm'+(i+1) : 'mn';
+    const mr = i < 3 ? medals[i] : (i+1);
+    const igUrl = 'https://www.instagram.com/' + encodeURIComponent(w.user) + '/';
+    const d = document.createElement('div');
+    d.className = 'w-item' + (isDisq ? ' disqualified' : '');
+    d.id = 'winner-'+i;
+    d.style.animationDelay = (i * 0.06) + 's';
+    d.innerHTML = `
+      <div class="w-medal ${mc}">${isDisq ? '❌' : mr}</div>
+      <div class="w-info">
+        <div class="w-name">@${w.user}</div>
+        <div class="w-cmt">${w.comment}</div>
+        ${isDisq ? '<div class="w-sub-badge">Disqualified</div>' : ''}
+      </div>
+      <a class="w-visit" href="${igUrl}" target="_blank" rel="noopener">Visit ${visitSVG}</a>
+      <button class="w-disq" onclick="disqualify(${i})" title="Disqualify">✕</button>
+      <button class="w-undo" onclick="undoDisqualify(${i})">↩ Undo</button>`;
+    list.appendChild(d);
+  });
+  updateSubSection();
+  updateDisqBar();
+}
+
+function disqualify(idx) {
+  disqualifiedSet.add(idx);
+  renderWinners();
+}
+
+function undoDisqualify(idx) {
+  disqualifiedSet.delete(idx);
+  renderWinners();
+}
+
+function updateDisqBar() {
+  const count = disqualifiedSet.size;
+  const bar = document.getElementById('disqBar');
+  const txt = document.getElementById('disqBarText');
+  if (count > 0) {
+    bar.classList.add('show');
+    txt.textContent = count + ' disqualified — ' + count + ' substitute' + (count>1?'s':'') + ' shown below';
+  } else {
+    bar.classList.remove('show');
+  }
+}
+
+function updateSubSection() {
+  const count = disqualifiedSet.size;
+  const sec = document.getElementById('subSection');
+  const subList = document.getElementById('subList');
+  const badge = document.getElementById('subCountBadge');
+
+  if (count === 0) {
+    sec.style.display = 'none';
+    return;
+  }
+
+  sec.style.display = 'block';
+  badge.textContent = count + ' needed';
+  subList.innerHTML = '';
+
+  const needed = [...disqualifiedSet].sort((a,b)=>a-b);
+  needed.forEach((origIdx, si) => {
+    const sub = substitutes[si];
+    if (!sub) {
+      const noMore = document.createElement('div');
+      noMore.className = 'no-subs';
+      noMore.textContent = 'No more substitutes available';
+      subList.appendChild(noMore);
+      return;
+    }
+    const igUrl = 'https://www.instagram.com/' + encodeURIComponent(sub.user) + '/';
+    // position label: takes the spot of the disqualified winner
+    const pos = origIdx + 1;
+    const d = document.createElement('div');
+    d.className = 'w-item';
+    d.style.animation = 'fadeUp 0.35s ease both';
+    d.style.animationDelay = (si * 0.08) + 's';
+    d.innerHTML = `
+      <div class="w-medal mn" style="background:#f0fdf4;color:#16a34a;font-size:11px;font-weight:800;">S${si+1}</div>
+      <div class="w-info">
+        <div class="w-name">@${sub.user}</div>
+        <div class="w-cmt">${sub.comment}</div>
+        <div class="w-sub-badge">↑ Substitute for #${pos}</div>
+      </div>
+      <a class="w-visit" href="${igUrl}" target="_blank" rel="noopener">Visit ${visitSVG}</a>`;
+    subList.appendChild(d);
+  });
+}
+
+function shareWinners() {
+  const confirmed = currentWinners
+    .map((w,i) => ({w, i}))
+    .filter(({i}) => !disqualifiedSet.has(i))
+    .map(({w,i}, ri) => (ri<3?medals[ri]:'#'+(ri+1))+' @'+w.user);
+
+  const subs = [...disqualifiedSet].sort((a,b)=>a-b).map((origIdx, si) => {
+    const sub = substitutes[si];
+    return sub ? ('🔄 Sub'+(si+1)+' @'+sub.user) : null;
+  }).filter(Boolean);
+
+  const all = [...confirmed, ...(subs.length ? ['', '🔄 Substitutes:', ...subs] : [])];
+  const text = 'Giveaway Winners:\n' + all.join('\n');
+
+  if (navigator.share) {
+    navigator.share({title:'Giveaway Winners!', text}).catch(()=>{});
+  } else {
+    alert(text);
+  }
+}
+
+function fireConf(){
+  const h=document.getElementById('confHost');
+  const cols=['#0095f6','#dc2743','#f59e0b','#22c55e','#9333ea','#f09433'];
+  for(let i=0;i<80;i++){
+    const p=document.createElement('div');p.className='cp';
+    p.style.cssText=`left:${Math.random()*100}%;animation-duration:${1.2+Math.random()*2}s;animation-delay:${Math.random()*.7}s;background:${cols[i%cols.length]};border-radius:${Math.random()>.5?'50%':'2px'};transform:rotate(${Math.random()*360}deg)`;
+    h.appendChild(p);setTimeout(()=>p.remove(),3500);
+  }
+}
+</script>
+</body>
+</html>
