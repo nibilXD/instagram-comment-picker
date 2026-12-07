@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Merry Christmas Naiha! 🎄❤️</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lightweight Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Lightweight Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
+
+    <style>
+        /* Performance-first styling for mid-range mobile devices */
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(160deg, #fff1f2 0%, #ffe4e6 55%, #fecdd3 100%);
+            overflow-x: hidden;
+            touch-action: manipulation;
+        }
+
+        .font-romantic {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* GPU-accelerated smooth step transitions */
+        .step-card {
+            display: none;
+            opacity: 0;
+            transform: translateY(14px) scale(0.98);
+            transition: opacity 0.35s ease-out, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        .step-card.active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Gentle wobble animation for tappable gift boxes */
+        @keyframes giftWobble {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-5deg) scale(1.04); }
+            50% { transform: rotate(5deg) scale(1.04); }
+            75% { transform: rotate(-3deg) scale(1.02); }
+        }
+
+        .animate-gift {
+            animation: giftWobble 2s infinite ease-in-out;
+            will-change: transform;
+        }
+
+        /* Pop reveal animation */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.75); }
+            70% { opacity: 1; transform: scale(1.04); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .animate-pop {
+            animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* Lightweight falling snow/hearts (max 10 elements in DOM for zero lag) */
+        @keyframes gentleFall {
+            0% { transform: translate3d(0, -10vh, 0); opacity: 0; }
+            20% { opacity: 0.7; }
+            80% { opacity: 0.7; }
+            100% { transform: translate3d(0, 105vh, 0); opacity: 0; }
+        }
+
+        .bg-particle {
+            position: fixed;
+            top: -5vh;
+            pointer-events: none;
+            z-index: 0;
+            animation: gentleFall linear infinite;
+            will-change: transform;
+        }
+    </style>
+</head>
+<body class="text-rose-950 min-h-[100dvh] flex flex-col justify-between relative select-none">
+
+    <!-- Lightweight Ambient Particles Container -->
+    <div id="ambient-bg" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- Top Progress Pill -->
+    <header class="relative z-10 pt-4 px-4 flex items-center justify-between max-w-md mx-auto w-full">
+        <span class="text-xs font-bold text-rose-600 bg-white/80 px-3 py-1 rounded-full shadow-sm border border-rose-100">
+            🎄 For Naiha ❤️
+        </span>
+        <div class="flex items-center gap-1.5 bg-white/80 px-3 py-1.5 rounded-full shadow-sm border border-rose-100">
+            <div id="progress-dots" class="flex gap-1"></div>
+        </div>
+    </header>
+
+    <!-- Main Single-Page Viewport Container -->
+    <main class="relative z-10 flex-1 flex items-center justify-center p-4 w-full max-w-md mx-auto">
+
+        <!-- STEP 1: Intro -->
+        <section id="step-1" class="step-card active flex-col items-center text-center bg-white/90 backdrop-blur-sm rounded-3xl p-6 sm:p-8 shadow-xl border border-rose-100 w-full space-y-5">
+            <div class="text-5xl">🎅🎄✨</div>
+            <h1 class="text-4xl sm:text-5xl font-romantic font-bold text-rose-600 leading-tight">
+                Hey Naiha, my Beautiful Princess!
+            </h1>
+            <p class="text-base sm:text-lg text-rose-900 font-semibold leading-relaxed">
+                Christmas is coming and I have some gifts for you... 🎁
+            </p>
+            <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4 text-sm sm:text-base text-rose-700 font-medium">
+                (Don't expect anything expensive, you know I'm broke 😂💸)
+            </div>
+            <button onclick="nextStep()" class="w-full bg-gradient-to-r from-rose-500 to-pink-500 active:scale-95 text-white font-bold py-3.5 px-6 rounded-full shadow-lg shadow-rose-300/50 transition-transform text-base flex items-center justify-center gap-2">
+                <span>Continue</span>
+                <span>➡️</span>
+            </button>
+        </section>
+
+        <!-- STEP 2: Gratitude (JCB Toy & Little Cute Duck) -->
+        <section id="step-2" class="step-card flex-col items-center text-center bg-white/90 backdrop-blur-sm rounded-3xl p-6 sm:p-8 shadow-xl border border-rose-100 w-full space-y-5">
+            <div class="flex items-center justify-center gap-3 text-4xl bg-rose-50 px-5 py-3 rounded-2xl border border-rose-100">
+                <span title="JCB Toy">🚜</span>
+                <span>❤️</span>
+                <span title="Little Cute Duck">🦆</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-romantic font-bold text-rose-600">
+                You Already Made My Christmas...
+            </h2>
+            <p class="text-base sm:text-lg text-rose-900 font-semibold leading-relaxed">
+                You already made my Christmas so beautiful with your presence, and with all my favorites — the <span class="text-amber-600 font-bold">JCB toy</span> and the <span class="text-yellow-600 font-bold">little cute duck</span>! 🚜🦆💛
+            </p>
+            <p class="text-lg font-bold text-rose-600">
+                Now it's my turn! 🎁✨
+            </p>
+            <button onclick="nextStep()" class="w-full bg-gradient-to-r from-rose-500 to-pink-500 active:scale-95 text-white font-bold py-3.5 px-6 rounded-full shadow-lg shadow-rose-300/50 transition-transform text-base">
+                See My First Gift 👉
+            </button>
+        </section>
+
+        <!-- STEP 3: Gift #1 (Unlimited Cuddles & Kisses) -->
+        <section id="step-3" class="step-card flex-col items-center text-center bg-white/90 backdrop-blur-sm rounded-3xl p-6 sm:p-8 shadow-xl border border-rose-100 w-full space-y-5">
+            <span class="text-xs font-bold uppercase tracking-wider bg-rose-100 text-rose-600 px-3 py-1 rounded-full">
+                Gift #1 of 3
+            </span>
+            <h2 class="text-3xl font-romantic font-bold text-rose-600">Your First Gift! 🎀</h2>
+
+            <!-- Tappable Gift Box -->
+            <div id="gift1-closed" onclick="revealGift(1)" class="cursor-pointer py-6 px-4 bg-rose-50 rounded-2xl border-2 border-dashed border-rose-300 w-full flex flex-col items-center gap-3 active:scale-95 transition-transform">
+                <div class="text-7xl animate-gift">🎁</div>
+                <span class="text-sm font-bold text-rose-600 bg-white px-4 py-1.5 rounded-full shadow-sm">
+                    👆 Tap to Reveal!
+                </span>
+            </div>
+
+            <!-- Revealed Content -->
+            <div id="gift1-open" class="hidden animate-pop bg-gradient-to-br from-rose-500 to-pink-600 text-white rounded-2xl p-6 w-full space-y-3 shadow-lg">
+                <div class="text-5xl">🫂💋✨</div>
+                <h3 class="text-2xl font-bold">Unlimited Cuddles & Kisses!</h3>
+                <p class="text-rose-100 font-medium text-sm sm:text-base">
+                    Valid 24/7, unlimited refills, zero expiry date! Redeemable anytime you want! ❤️
+                </p>
+            </div>
+
+            <button id="gift1-next" onclick="nextStep()" class="hidden w-full bg-rose-600 active:scale-95 text-white font-bold py-3.5 px-6 rounded-full shadow-md transition-transform">
+                Next Gift ➡️
+            </button>
+        </section>
+
+        <!-- STEP 4: Gift #2 (Nykaa Maharani 02 Liquid Lipstick Coupon) -->
+        <section id="step-4" class="step-card flex-col items-center text-center bg-white/90 backdrop-blur-sm rounded-3xl p-6 sm:p-8 shadow-xl border border-rose-100 w-full space-y-5">
+            <span class="text-xs font-bold uppercase tracking-wider bg-rose-100 text-rose-600 px-3 py-1 rounded-full">
+                Gift #2 of 3
+            </span>
+            <h2 class="text-3xl font-romantic font-bold text-rose-600">Your Second Gift! 💄</h2>
+
+            <!-- Tappable Gift Box -->
+            <div id="gift2-closed" onclick="revealGift(2)" class="cursor-pointer py-6 px-4 bg-rose-50 rounded-2xl border-2 border-dashed border-rose-300 w-full flex flex-col items-center gap-3 active:scale-95 transition-transform">
+                <div class="text-7xl animate-gift">🎀</div>
+                <span class="text-sm font-bold text-rose-600 bg-white px-4 py-1.5 rounded-full shadow-sm">
+                    👆 Tap to Reveal!
+                </span>
+            </div>
+
+            <!-- Revealed Lipstick & Coupon -->
+            <div id="gift2-open" class="hidden animate-pop bg-rose-50 border-2 border-rose-200 rounded-2xl p-4 w-full space-y-3">
+                <!-- Nykaa Maharani 02 Liquid Lipstick Visual (Reliable SVG + Photo Fallback) -->
+                <div class="w-32 h-32 mx-auto rounded-2xl bg-white p-2 shadow-sm border border-rose-100 flex items-center justify-center overflow-hidden">
+                    <img src="https://images-static.nykaa.com/media/catalog/product/tr:w-300,h-300,cm-pad_resize/8/9/8904245705565_1.jpg" 
+                         alt="Nykaa Maharani 02 Liquid Lipstick" 
+                         onerror="this.style.display='none'; document.getElementById('lipstick-fallback-svg').classList.remove('hidden');"
+                         class="w-full h-full object-contain rounded-xl">
+                    <!-- Clean inline SVG fallback if offline or blocked -->
+                    <svg id="lipstick-fallback-svg" class="hidden w-24 h-24" viewBox="0 0 100 100">
+                        <rect x="38" y="48" width="24" height="42" rx="4" fill="#1f2937"/>
+                        <rect x="38" y="44" width="24" height="6" fill="#fbbf24"/>
+                        <path d="M41 44 L41 20 C41 14 59 10 59 18 L59 44 Z" fill="#9f1239"/>
+                        <ellipse cx="50" cy="17" rx="8" ry="4" fill="#be123c" transform="rotate(-15 50 17)"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <span class="inline-block bg-pink-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full mb-1">₹250 OFF COUPON</span>
+                    <h3 class="text-lg font-bold text-rose-950 leading-snug">
+                        Nykaa Maharani 02 Liquid Lipstick 💋
+                    </h3>
+                </div>
+
+                <!-- Coupon Code Box with One-Tap Copy -->
+                <div class="bg-white border-2 border-dashed border-pink-400 rounded-xl p-2.5 flex items-center justify-between gap-2">
+                    <code id="coupon-code-text" class="font-mono font-bold text-pink-700 text-sm sm:text-base tracking-wider select-all">KA98SNH2IRHB</code>
+                    <button onclick="copyCouponCode()" class="bg-pink-100 hover:bg-pink-200 active:scale-95 text-pink-700 font-bold text-xs px-3 py-1.5 rounded-lg transition-colors">
+                        Copy 📋
+                    </button>
+                </div>
+            </div>
+
+            <button id="gift2-next" onclick="nextStep()" class="hidden w-full bg-rose-600 active:scale-95 text-white font-bold py-3.5 px-6 rounded-full shadow-md transition-transform">
+                Now For The Biggest Gift... 👀
+            </button>
+        </section>
+
+        <!-- STEP 5: Suspense & Excitement Builder -->
+        <section id="step-5" class="step-card flex-col items-center text-center bg-white/90 backdrop-blur-sm rounded-3xl p-6 sm:p-8 shadow-xl border border-rose-100 w-full space-y-6">
+            <div id="suspense-emoji" class="text-6xl transition-transform duration-300">😳✨</div>
+            <h2 id="suspense-title" class="text-3xl sm:text-4xl font-romantic font-bold text-rose-600 leading-tight">
+                Are you ready for the BIGGEST gift of the year?!
+            </h2>
+            <p id="suspense-sub" class="text-rose-800 font-medium text-sm sm:text-base">
+                Take a deep breath... this is huge! 💓
+            </p>
+            <button id="suspense-btn" onclick="advanceSuspense()" class="w-full bg-gradient-to-r from-rose-500 to-pink-600 active:scale-95 text-white font-bold py-3.5 px-6 rounded-full shadow-lg transition-transform text-base">
+                YES, I'M READY! 😍
+            </button>
+        </section>
+
+        <!-- STEP 6: Gift #3 (Big Gift Box -> me.jpg Reveal) -->
+        <section id="step-6" class="step-card flex-col items-center text-center bg-white/90 backdrop-blur-sm rounded-3xl p-6 sm:p-8 shadow-xl border border-rose-100 w-full space-y-5">
+            <span class="text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-700 px-3 py-1 rounded-full">
+                🏆 The Grand Finale Gift
+            </span>
+
+            <!-- Big Tappable Gift Box -->
+            <div id="gift3-closed" onclick="revealGift(3)" class="cursor-pointer py-8 px-4 bg-gradient-to-b from-rose-50 to-pink-100 rounded-3xl border-2 border-dashed border-rose-400 w-full flex flex-col items-center gap-4 active:scale-95 transition-transform">
+                <div class="text-8xl animate-gift">🎁</div>
+                <p class="font-bold text-rose-700 text-base">Tap the Giant Box to Unwrap!</p>
+            </div>
+
+            <!-- Revealed Photo (me.jpg) + Funny & Lovely Text -->
+            <div id="gift3-open" class="hidden animate-pop w-full space-y-4">
+                <div class="relative w-48 h-48 sm:w-56 sm:h-56 mx-auto rounded-3xl overflow-hidden border-4 border-rose-400 shadow-xl bg-rose-100">
+                    <img src="me.jpg" 
+                         alt="Your Biggest Gift" 
+                         onerror="this.src='https://placehold.co/400x400/ffe4e6/e11d48?text=Put+me.jpg+Here+😘'"
+                         class="w-full h-full object-cover">
+                </div>
+                <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4 space-y-1.5">
+                    <h3 class="text-2xl sm:text-3xl font-romantic font-bold text-rose-600">
+                        TA-DA! IT'S ME! 😎❤️
+                    </h3>
+                    <p class="text-rose-900 font-semibold text-sm sm:text-base leading-relaxed">
+                        I am officially the biggest, cutest, most priceless gift for you this year! No returns or exchanges allowed! 😂💖
+                    </p>
+                </div>
+            </div>
+
+            <button id="gift3-next" onclick="nextStep()" class="hidden w-full bg-rose-600 active:scale-95 text-white font-bold py-3.5 px-6 rounded-full shadow-md transition-transform">
+                One Tiny Request... 👉👈
+            </button>
+        </section>
+
+        <!-- STEP 7: Cute Request with Runaway "No" Button -->
+        <section id="step-7" class="step-card flex-col items-center text-center bg-white/90 backdrop-blur-sm rounded-3xl p-6 sm:p-8 shadow-xl border border-rose-100 w-full space-y-5 relative overflow-hidden">
+            <div id="pic-req-emoji" class="text-5xl">🥺👉👈</div>
+            <h2 id="pic-req-title" class="text-3xl sm:text-4xl font-romantic font-bold text-rose-600 leading-tight">
+                Can you please send me a cute sexy pic?
+            </h2>
+            <p id="no-reason-bubble" class="min-h-[28px] text-sm font-bold text-pink-600 transition-opacity">
+                Pretty please? 🥹✨
+            </p>
+
+            <!-- Yes / Runaway No Buttons -->
+            <div id="pic-req-buttons" class="w-full min-h-[110px] flex items-center justify-center gap-4 relative pt-2">
+                <button onclick="handlePicYes()" class="bg-gradient-to-r from-rose-500 to-pink-500 active:scale-95 text-white font-bold text-lg py-3 px-8 rounded-full shadow-lg shadow-rose-300 z-10">
+                    Yes! 😍
+                </button>
+                <button id="runaway-no-btn" onclick="dodgeNoButton(event)" ontouchstart="dodgeNoButton(event)" class="bg-rose-100 text-rose-700 font-bold py-3 px-6 rounded-full border border-rose-200 transition-all duration-200">
+                    No 🙈
+                </button>
+            </div>
+
+            <!-- Happy Celebration State -->
+            <div id="pic-req-happy" class="hidden animate-pop space-y-4 py-2">
+                <div class="text-6xl">🥳💖📸🔥</div>
+                <h3 class="text-3xl font-romantic font-bold text-rose-600">YAY!! Best Christmas Ever!</h3>
+                <p class="text-rose-800 font-semibold text-sm sm:text-base">
+                    I'll be waiting on WhatsApp/Insta right now! 👀❤️
+                </p>
+                <button onclick="nextStep()" class="w-full bg-gradient-to-r from-rose-500 to-pink-600 active:scale-95 text-white font-bold py-3.5 px-6 rounded-full shadow-lg transition-transform">
+                    One Last Thing... 💌
+                </button>
+            </div>
+        </section>
+
+        <!-- STEP 8: Endless "Why I Love You" Generator -->
+        <section id="step-8" class="step-card flex-col items-center text-center bg-gradient-to-br from-rose-500 to-pink-600 text-white rounded-3xl p-6 sm:p-8 shadow-xl w-full space-y-6">
+            <div class="text-4xl">💝✨</div>
+            <h2 class="text-3xl sm:text-4xl font-romantic font-bold">
+                Wanna hear why I love you?
+            </h2>
+
+            <div class="bg-white/15 backdrop-blur-sm border border-white/25 rounded-2xl p-6 min-h-[130px] w-full flex flex-col items-center justify-center space-y-2">
+                <span id="reason-counter" class="text-xs font-bold uppercase tracking-widest text-rose-200">
+                    Reason #1
+                </span>
+                <p id="endless-reason-text" class="text-lg sm:text-xl font-bold leading-relaxed transition-opacity duration-200">
+                    "Because your smile instantly makes my whole day 100x better."
+                </p>
+            </div>
+
+            <button onclick="showNextEndlessReason()" class="w-full bg-white text-rose-600 active:scale-95 font-bold py-3.5 px-6 rounded-full shadow-lg transition-transform text-base flex items-center justify-center gap-2">
+                <span>Next Reason ❤️</span>
+            </button>
+
+            <p class="text-xs text-rose-100/90 font-medium">
+                (Keep tapping — the reasons literally never end! ∞)
+            </p>
+        </section>
+
+    </main>
+
+    <!-- Lightweight Toast Message -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-20 opacity-0 transition-all duration-300 z-50 bg-rose-950 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-full shadow-xl pointer-events-none">
+        Copied!
+    </div>
+
+    <script>
+        // --- 1. MULTI-STEP NAVIGATION ---
+        let currentStep = 1;
+        const totalSteps = 8;
+
+        function renderProgressDots() {
+            const container = document.getElementById('progress-dots');
+            container.innerHTML = '';
+            for (let i = 1; i <= totalSteps; i++) {
+                const dot = document.createElement('span');
+                dot.className = `h-1.5 rounded-full transition-all duration-300 ${
+                    i === currentStep ? 'w-4 bg-rose-500' : i < currentStep ? 'w-1.5 bg-rose-300' : 'w-1.5 bg-rose-100'
+                }`;
+                container.appendChild(dot);
+            }
+        }
+
+        function nextStep() {
+            if (currentStep >= totalSteps) return;
+            const prevEl = document.getElementById(`step-${currentStep}`);
+            prevEl.classList.remove('active');
+
+            currentStep++;
+            const nextEl = document.getElementById(`step-${currentStep}`);
+            nextEl.classList.add('active');
+            renderProgressDots();
+        }
+
+        // --- 2. GIFT REVEAL HANDLERS ---
+        function revealGift(giftNum) {
+            document.getElementById(`gift${giftNum}-closed`).classList.add('hidden');
+            document.getElementById(`gift${giftNum}-open`).classList.remove('hidden');
+            document.getElementById(`gift${giftNum}-next`).classList.remove('hidden');
+
+            // Lightweight confetti burst (low particle count for smooth mobile FPS)
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: giftNum === 3 ? 65 : 30,
+                    spread: 60,
+                    origin: { y: 0.55 },
+                    colors: ['#f43f5e', '#ec4899', '#fbbf24', '#ffffff']
+                });
+            }
+        }
+
+        // --- 3. COPY COUPON CODE (iFrame & Mobile Safe) ---
+        function copyCouponCode() {
+            const code = document.getElementById('coupon-code-text').innerText;
+            const tempInput = document.createElement('input');
+            tempInput.value = code;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            tempInput.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast('Coupon code KA98SNH2IRHB copied! 💄');
+            } catch (e) {
+                showToast('Code: KA98SNH2IRHB');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // --- 4. SUSPENSE BUILDER (STEP 5) ---
+        const suspenseStages = [
+            {
+                emoji: "😳✨",
+                title: "Are you ready for the BIGGEST gift of the year?!",
+                sub: "Take a deep breath... this is huge! 💓",
+                btn: "YES, I'M READY! 😍"
+            },
+            {
+                emoji: "🤔🔥",
+                title: "Are you 100% sure you want this?!",
+                sub: "There's no turning back once you see it...",
+                btn: "100% SURE! SHOW ME! 🙌"
+            },
+            {
+                emoji: "🚨👑",
+                title: "Wait... can you even handle this level of awesomeness?!",
+                sub: "Warning: Extreme cuteness ahead! ⚠️",
+                btn: "OPEN THE BIGGEST GIFT 🎁"
+            }
+        ];
+        let suspenseIndex = 0;
+
+        function advanceSuspense() {
+            suspenseIndex++;
+            if (suspenseIndex < suspenseStages.length) {
+                const stage = suspenseStages[suspenseIndex];
+                document.getElementById('suspense-emoji').innerText = stage.emoji;
+                document.getElementById('suspense-title').innerText = stage.title;
+                document.getElementById('suspense-sub').innerText = stage.sub;
+                document.getElementById('suspense-btn').innerText = stage.btn;
+            } else {
+                nextStep();
+            }
+        }
+
+        // --- 5. RUNAWAY "NO" BUTTON (STEP 7) ---
+        const noReasons = [
+            "Why not?! 🥺",
+            "Pls pls pls! 🙏💖",
+            "Don't break my heart! 😭",
+            "Come on, just one! 😉✨",
+            "Error 404: 'No' not allowed! 🚫",
+            "I'll give extra cuddles! 🫂",
+            "Pretty please my princess? 👑"
+        ];
+        let noCount = 0;
+
+        function dodgeNoButton(e) {
+            if (e) e.preventDefault();
+            const btn = document.getElementById('runaway-no-btn');
+            const reasonBubble = document.getElementById('no-reason-bubble');
+
+            // Move within safe mobile card bounds
+            const offsetX = (Math.random() * 140) - 70;
+            const offsetY = (Math.random() * 70) - 35;
+            btn.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+
+            // Update pleading reason
+            reasonBubble.innerText = noReasons[noCount % noReasons.length];
+            noCount++;
+        }
+
+        function handlePicYes() {
+            document.getElementById('pic-req-buttons').classList.add('hidden');
+            document.getElementById('no-reason-bubble').classList.add('hidden');
+            document.getElementById('pic-req-title').classList.add('hidden');
+            document.getElementById('pic-req-emoji').classList.add('hidden');
+            document.getElementById('pic-req-happy').classList.remove('hidden');
+
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 75,
+                    spread: 75,
+                    origin: { y: 0.6 },
+                    colors: ['#f43f5e', '#ec4899', '#fbbf24']
+                });
+            }
+        }
+
+        // --- 6. ENDLESS "WHY I LOVE YOU" GENERATOR (STEP 8) ---
+        const coreReasons = [
+            "Because your smile instantly makes my whole day 100x better.",
+            "The way you look so gorgeous even without trying.",
+            "How sweet, caring, and pure your heart is.",
+            "Every moment with you feels like my favorite memory.",
+            "Your cute laugh that I could listen to forever.",
+            "Because you treat me with so much love (and cute JCB & duck gifts!).",
+            "The way my heart still skips a beat when I see your name pop up.",
+            "You are my best friend, my princess, and my safe place.",
+            "How effortless it feels to talk to you about literally anything.",
+            "Because nobody else in the world compares to you, Naiha."
+        ];
+
+        // Combinatorial generator so reasons truly NEVER end even after 100+ clicks
+        const openers = [
+            "Because I adore",
+            "I fall harder for you every time I think about",
+            "Nothing makes me happier than",
+            "One of a million reasons is",
+            "I'm endlessly grateful for"
+        ];
+        const middles = [
+            "your gorgeous eyes and sweet voice",
+            "how cute you look when you're happy",
+            "the warmth and love you bring into my life",
+            "every little text and moment we share",
+            "the way you make me feel so lucky every single day",
+            "your adorable personality and kind soul"
+        ];
+        const endings = [
+            "my beautiful princess! 👑",
+            "today, tomorrow, and always. ❤️",
+            "more than words could ever explain! ✨",
+            "you are truly one in a billion. 💖"
+        ];
+
+        let reasonNumber = 1;
+
+        function showNextEndlessReason() {
+            const textEl = document.getElementById('endless-reason-text');
+            const counterEl = document.getElementById('reason-counter');
+            textEl.style.opacity = '0';
+
+            setTimeout(() => {
+                reasonNumber++;
+                let nextText = "";
+                if (reasonNumber <= coreReasons.length) {
+                    nextText = coreReasons[reasonNumber - 1];
+                } else {
+                    const o = openers[Math.floor(Math.random() * openers.length)];
+                    const m = middles[Math.floor(Math.random() * middles.length)];
+                    const e = endings[Math.floor(Math.random() * endings.length)];
+                    nextText = `${o} ${m} — ${e}`;
+                }
+
+                counterEl.innerText = `Reason #${reasonNumber}`;
+                textEl.innerText = `"${nextText}"`;
+                textEl.style.opacity = '1';
+            }, 150);
+        }
+
+        // --- 7. TOAST HELPER ---
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2800);
+        }
+
+        // --- 8. LIGHTWEIGHT AMBIENT PARTICLES (Capped at 8 for zero lag) ---
+        function initLightAmbientParticles() {
+            const container = document.getElementById('ambient-bg');
+            const icons = ['❄️', '❤️', '✨', '🎄'];
+            for (let i = 0; i < 8; i++) {
+                const el = document.createElement('span');
+                el.className = 'bg-particle text-base';
+                el.innerText = icons[i % icons.length];
+                el.style.left = (i * 12 + Math.random() * 8) + 'vw';
+                el.style.animationDuration = (9 + Math.random() * 5) + 's';
+                el.style.animationDelay = (i * 1.1) + 's';
+                container.appendChild(el);
+            }
+        }
+
+        window.onload = function() {
+            renderProgressDots();
+            initLightAmbientParticles();
+        };
+    </script>
+</body>
+</html>
