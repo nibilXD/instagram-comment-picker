@@ -1,50 +1,884 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Umbiko</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f3">
+<title>For Naiha ♡</title>
 
-    body {
-      background-color: #111111;
-      color: #ffffff;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      min-height: 100dvh; /* Uses dynamic viewport height for mobile browsers */
-      text-align: center;
-      padding: 20px;
-      user-select: none;
-    }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
-    .emoji {
-      font-size: 28vw;
-      line-height: 1.1;
-      margin-bottom: 16px;
-    }
+:root {
+  --rose: #d96d8b;
+  --ink: #553b48;
+  --muted: #927783;
+  --line: #f4dce3;
+}
 
-    .main-text {
-      font-size: 16vw;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      text-transform: uppercase;
-      line-height: 1;
-      word-break: break-word;
-    }
-  </style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 12%, #ffe0e8, transparent 32%),
+    radial-gradient(circle at 85% 85%, #ffe8dc, transparent 30%),
+    #fff8f7;
+  overflow-x: hidden;
+}
+
+button { font: inherit; cursor: pointer; }
+
+.screen {
+  min-height: 100svh;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 16px;
+}
+
+.screen.active {
+  display: flex;
+  animation: screenIn .8s ease both;
+}
+
+@keyframes screenIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  width: min(100%, 540px);
+  padding: clamp(23px, 6vw, 46px);
+  text-align: center;
+  background: #ffffffdf;
+  border: 1px solid white;
+  box-shadow: 0 24px 80px #b86b8120;
+  border-radius: 30px;
+  backdrop-filter: blur(14px);
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--rose);
+  font-weight: 700;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  color: #674454;
+  line-height: 1.15;
+}
+
+h1 { font-size: clamp(35px, 8vw, 53px); }
+h2 { font-size: clamp(29px, 7vw, 41px); }
+
+p {
+  color: var(--muted);
+  line-height: 1.75;
+  font-size: 15px;
+}
+
+.primary {
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 25px;
+  background: linear-gradient(135deg, #e98da7, var(--rose));
+  color: white;
+  font-weight: 700;
+  box-shadow: 0 9px 22px #d96d8b42;
+  transition: .25s;
+}
+
+.primary:hover { transform: translateY(-2px); }
+
+.secondary {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 13px 22px;
+  background: white;
+  color: var(--rose);
+  font-weight: 700;
+}
+
+.bear {
+  width: 185px;
+  height: 185px;
+  margin: 8px auto;
+  display: block;
+}
+
+.fingerprint {
+  width: 112px;
+  height: 112px;
+  border: 1.5px dashed #e8a0b4;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 24px auto 16px;
+  background: #fff7f9;
+  box-shadow: inset 0 0 0 8px white;
+  cursor: pointer;
+  transition: .25s;
+  position: relative;
+  z-index: 5;
+  user-select: none;
+}
+
+.fingerprint:hover {
+  transform: scale(1.08);
+  background: #ffeaf0;
+}
+
+.fingerprint:active {
+  transform: scale(.94);
+}
+
+.fingerprint svg {
+  width: 53px;
+  stroke: #d97895;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+.scan-wrap { position: relative; overflow: hidden; }
+
+.scanline {
+  height: 3px;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: #e87899;
+  box-shadow: 0 0 12px #e87899;
+  animation: scan 1s ease-in-out infinite alternate;
+}
+
+@keyframes scan {
+  to { top: 95%; }
+}
+
+.progress {
+  height: 5px;
+  width: 0;
+  background: #e87899;
+  border-radius: 8px;
+  margin: 20px auto 0;
+}
+
+.big-stat {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 10vw, 61px);
+  font-weight: 700;
+  color: var(--rose);
+  margin: 14px 0 3px;
+}
+
+.stat-line {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.love-note {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 5vw, 30px);
+  line-height: 1.45;
+  color: #85536a;
+  margin: 22px 0;
+}
+
+.timer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin: 24px 0;
+}
+
+.time-box {
+  background: #fff4f7;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 15px 5px;
+}
+
+.time-box strong {
+  display: block;
+  font-size: clamp(23px, 6vw, 34px);
+  color: #c76583;
+  font-variant-numeric: tabular-nums;
+}
+
+.time-box span {
+  font-size: 10px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: #a17e8d;
+}
+
+.thinking {
+  font-size: clamp(82px, 22vw, 125px);
+  display: inline-block;
+  animation: tilt 1.8s ease-in-out infinite;
+}
+
+@keyframes tilt {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(9deg) scale(1.08); }
+}
+
+.date-reveal {
+  height: 95px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.date-scroll {
+  font-size: clamp(27px, 7vw, 42px);
+  font-weight: 700;
+  color: #c76583;
+}
+
+.run-slow { animation: rollSlow 1.2s ease-in forwards; }
+.run-fast { animation: rollFast 1.2s ease-in forwards; }
+.run-crazy { animation: rollCrazy .85s ease-in forwards; }
+
+@keyframes rollSlow {
+  from { transform: translateY(-65px); filter: blur(5px); }
+  to { transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes rollFast {
+  from { transform: translateY(-90px); filter: blur(9px); }
+  to { transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes rollCrazy {
+  from { transform: translateY(-130px) scale(.8); filter: blur(12px); }
+  to { transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+.end-message {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(24px, 6vw, 36px);
+  color: #c76583;
+  line-height: 1.4;
+}
+
+.sad {
+  font-size: 35px;
+  display: block;
+  margin-top: 8px;
+}
+
+.note-slides {
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin: 20px 0 26px;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 3px;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(20px, 5vw, 27px);
+  line-height: 1.6;
+  color: #795365;
+  opacity: 0;
+  transform: translateX(28px);
+  transition: opacity .9s ease, transform .9s ease;
+}
+
+.slide.active {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.slide-count {
+  font-size: 11px;
+  color: #b18d9b;
+  margin-bottom: 16px;
+}
+
+.player {
+  margin: 24px auto 20px;
+  padding: 19px;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #fff4f6, white);
+  border: 1px solid var(--line);
+  text-align: left;
+}
+
+.track-art {
+  height: 185px;
+  border-radius: 18px;
+  background: radial-gradient(circle, #fff7fa, #f8d7e1 60%, #edb5c7);
+  display: grid;
+  place-items: center;
+}
+
+.disc {
+  width: 106px;
+  height: 106px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #70495b 0 2px, #34232e 3px 5px);
+  display: grid;
+  place-items: center;
+}
+
+.disc span {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #f4b5c8;
+  border: 5px solid white;
+}
+
+.track-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  margin: 17px 0 4px;
+}
+
+.artist { font-size: 13px; color: #a17e8d; }
+
+.player-controls {
+  display: flex;
+  justify-content: center;
+  margin: 18px 0;
+}
+
+.play {
+  width: 61px;
+  height: 61px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #e98da7, var(--rose));
+  color: white;
+}
+
+.play svg { width: 24px; height: 24px; fill: currentColor; }
+
+input[type=range] {
+  width: 100%;
+  accent-color: var(--rose);
+}
+
+.time-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #a17e8d;
+  margin-top: 7px;
+}
+
+.footer {
+  font-size: 11px;
+  color: #b69aa5;
+  margin-top: 22px;
+}
+
+@media(max-width:390px) {
+  .card { padding: 23px 19px; border-radius: 25px; }
+  .bear { width: 160px; height: 160px; }
+  .track-art { height: 160px; }
+  .note-slides { min-height: 250px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
 </head>
+
 <body>
 
-  <div class="emoji" role="img" aria-label="middle finger">🖕</div>
-  <h1 class="main-text">umbiko</h1>
+<!-- WELCOME -->
+<section class="screen active" id="welcome">
+<main class="card">
+
+<div class="eyebrow">A tiny surprise for someone special</div>
+
+<svg class="bear" viewBox="0 0 220 220" role="img" aria-label="Cute teddy bear holding a heart">
+<ellipse cx="110" cy="194" rx="62" ry="10" fill="#eac6d0"/>
+<circle cx="65" cy="53" r="27" fill="#a9785f"/>
+<circle cx="155" cy="53" r="27" fill="#a9785f"/>
+<circle cx="65" cy="53" r="14" fill="#e8b7a5"/>
+<circle cx="155" cy="53" r="14" fill="#e8b7a5"/>
+<ellipse cx="110" cy="115" rx="68" ry="73" fill="#bd9076"/>
+<ellipse cx="110" cy="166" rx="45" ry="34" fill="#e8c5b3"/>
+<circle cx="85" cy="103" r="5" fill="#49343a"/>
+<circle cx="135" cy="103" r="5" fill="#49343a"/>
+<ellipse cx="110" cy="120" rx="17" ry="13" fill="#f1d7c9"/>
+<path d="M105 117 Q110 112 115 117 Q115 124 110 126 Q105 124 105 117" fill="#704b4d"/>
+<path d="M110 126 Q103 135 97 129 M110 126 Q117 135 123 129" fill="none" stroke="#704b4d" stroke-width="2"/>
+<ellipse cx="78" cy="120" rx="11" ry="6" fill="#e69b9d"/>
+<ellipse cx="142" cy="120" rx="11" ry="6" fill="#e69b9d"/>
+<path d="M110 151 C91 135 78 151 88 165 L110 184 L132 165 C142 151 129 135 110 151Z" fill="#e87999"/>
+<path d="M61 146 Q40 158 57 176 Q71 184 83 169 M159 146 Q180 158 163 176 Q149 184 137 169" fill="none" stroke="#bd9076" stroke-width="18" stroke-linecap="round"/>
+</svg>
+
+<h1>Hey, Naiha! ♡</h1>
+<p>I made a little something for you.<br>Come a little closer…</p>
+
+<div class="fingerprint" id="fingerTarget" role="button" tabindex="0" aria-label="Touch here to begin">
+<svg viewBox="0 0 60 60">
+<path d="M30 8c-11 0-19 8-19 19M30 14c-8 0-14 6-14 14M30 20c-5 0-9 4-9 9 0 8-1 13-4 18M30 26c-2 0-4 2-4 4 0 9-1 16-4 22M36 14c7 3 11 9 11 17 0 8-2 14-5 19M42 22c2 3 3 6 3 10M32 32c0 9 0 14 3 20"/>
+</svg>
+</div>
+
+<p style="font-size:13px">Place your finger here to unlock ♡</p>
+
+<button class="primary" id="startScan">Touch to begin</button>
+
+<div class="footer">Made with a little bit of love</div>
+</main>
+</section>
+
+<!-- SCANNING -->
+<section class="screen" id="scanning">
+<main class="card scan-wrap">
+<div class="scanline"></div>
+<div class="eyebrow">Please hold still</div>
+<h2>Scanning…</h2>
+
+<div class="fingerprint">
+<svg viewBox="0 0 60 60">
+<path d="M30 8c-11 0-19 8-19 19M30 14c-8 0-14 6-14 14M30 20c-5 0-9 4-9 9 0 8-1 13-4 18M30 26c-2 0-4 2-4 4 0 9-1 16-4 22M36 14c7 3 11 9 11 17 0 8-2 14-5 19M42 22c2 3 3 6 3 10M32 32c0 9 0 14 3 20"/>
+</svg>
+</div>
+
+<p id="scanText">Reading cuteness levels…</p>
+<div class="progress" id="progress"></div>
+</main>
+</section>
+
+<!-- IDENTITY -->
+<section class="screen" id="identity">
+<main class="card">
+<div class="eyebrow">Scan complete · 100% match</div>
+<div style="font-size:55px;margin:18px">🐻💗</div>
+<h2>Identity confirmed!</h2>
+<div class="love-note">You are my little short lesbian fatty, Naiha. ♡</div>
+<p>There was never any doubt.</p>
+<button class="primary" data-next="numbers">Continue ♡</button>
+</main>
+</section>
+
+<!-- NUMBERS -->
+<section class="screen" id="numbers">
+<main class="card">
+<div class="eyebrow">Out of everyone in this world</div>
+<h2>Just think about it…</h2>
+<div class="big-stat">4.13 billion</div>
+<div class="stat-line">women in the world</div>
+
+<div style="height:13px"></div>
+
+<div class="big-stat" style="font-size:clamp(32px,8vw,48px)">740,248</div>
+<div class="stat-line">girls in Kerala</div>
+
+<p style="margin-top:24px">I have seen more than 1,000+ girls…</p>
+
+<div class="love-note">But I still choose you.<br>I love you, baby. ♡</div>
+
+<button class="primary" data-next="timer">And there's something else…</button>
+</main>
+</section>
+
+<!-- TIMER -->
+<section class="screen" id="timer">
+<main class="card">
+<div class="eyebrow">A date I'll always remember</div>
+<h2>Do you know when my love for you started?</h2>
+<p>It started on <strong style="color:#c76583">July 2, 2026</strong>.</p>
+
+<div class="timer">
+<div class="time-box"><strong id="days">000</strong><span>Days</span></div>
+<div class="time-box"><strong id="minutes">00</strong><span>Minutes</span></div>
+<div class="time-box"><strong id="seconds">00</strong><span>Seconds</span></div>
+</div>
+
+<p>And the clock keeps going…</p>
+<button class="primary" data-next="question">Continue ♡</button>
+</main>
+</section>
+
+<!-- END QUESTION -->
+<section class="screen" id="question">
+<main class="card">
+<div class="eyebrow">One important question</div>
+<h2>Do you wanna know when it ends?</h2>
+<p>I have a very serious answer for you.</p>
+<button class="primary" id="revealEnd">Tell me when…</button>
+</main>
+</section>
+
+<!-- FOREVER REVEAL -->
+<section class="screen" id="thinking">
+<main class="card">
+<div class="eyebrow">Calculating forever…</div>
+<div class="thinking">🤨</div>
+<h2>Hmm. Let me check…</h2>
+<p id="thinkingText">Searching the calendar…</p>
+
+<div class="date-reveal">
+<div class="date-scroll" id="dateScroll">???</div>
+</div>
+
+<div id="foreverText" style="min-height:90px"></div>
+
+<button class="primary" id="toNote" style="display:none">
+Continue, baby ♡
+</button>
+</main>
+</section>
+
+<!-- PERSONAL MESSAGE SLIDESHOW -->
+<section class="screen" id="message">
+<main class="card">
+<div class="eyebrow">Something from my heart</div>
+<div style="font-size:42px;margin:10px">💌</div>
+<h2>A little thing I want you to know</h2>
+
+<div class="note-slides" id="noteSlides">
+<div class="slide active">I know I am the worst guy you have ever dated.</div>
+<div class="slide">I know I can't make you happy enough like other guys do.</div>
+<div class="slide">But I will try my best — not just with words, but with my actions too.</div>
+<div class="slide">I'm still learning, and I want to keep showing you how much you mean to me.</div>
+<div class="slide">You matter to me, Naiha. More than this little website can ever explain. ♡</div>
+</div>
+
+<div class="slide-count" id="slideCount">01 / 05</div>
+
+<button class="primary" id="nextSlide">Next little note ♡</button>
+</main>
+</section>
+
+<!-- SONG -->
+<section class="screen" id="song">
+<main class="card">
+<div class="eyebrow">Made especially for you</div>
+<h2>This little song is yours</h2>
+<p>I made this small song about you. I hope you like it. ♡</p>
+
+<p style="font-size:13px">
+My plan was to make you a big surprise website, but my developers were busy… so this is what I managed to make for now. Hehe.
+</p>
+
+<div class="player">
+<div class="track-art">
+<div class="disc"><span></span></div>
+</div>
+
+<div class="track-title">Falling Free</div>
+<div class="artist">A little song for Naiha · ♡</div>
+
+<div class="player-controls">
+<button class="play" id="playBtn" aria-label="Play song">
+<svg id="playIcon" viewBox="0 0 24 24">
+<path d="M8 5v14l11-7z"/>
+</svg>
+</button>
+</div>
+
+<audio id="audio" preload="metadata">
+<source src="Naiha_Falling_Free.mp3" type="audio/mpeg">
+</audio>
+
+<input id="seek" type="range" min="0" max="100" value="0">
+
+<div class="time-row">
+<span id="current">0:00</span>
+<span id="duration">0:00</span>
+</div>
+</div>
+
+<p style="font-size:13px">I hope this makes you smile. I love you. ♡</p>
+<button class="secondary" id="again">Start again</button>
+<div class="footer">For Naiha, with love ♡</div>
+</main>
+</section>
+
+<script>
+// NAVIGATION
+const screens = [...document.querySelectorAll('.screen')];
+
+function show(id) {
+  screens.forEach(screen => {
+    screen.classList.toggle('active', screen.id === id);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// SCANNER — works with mouse, touchscreen and keyboard
+function beginScan() {
+  show('scanning');
+
+  const progress = document.getElementById('progress');
+  const scanText = document.getElementById('scanText');
+
+  progress.style.transition = 'none';
+  progress.style.width = '0%';
+
+  scanText.textContent = 'Reading cuteness levels…';
+
+  // Restart progress animation reliably
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      progress.style.transition = 'width 2s linear';
+      progress.style.width = '100%';
+    });
+  });
+
+  setTimeout(() => {
+    scanText.textContent = 'Checking identity…';
+  }, 1000);
+
+  setTimeout(() => {
+    show('identity');
+  }, 2500);
+}
+
+// Both scanner circle AND button work
+document.getElementById('startScan')
+  .addEventListener('click', beginScan);
+
+document.getElementById('fingerTarget')
+  .addEventListener('click', beginScan);
+
+// Keyboard support
+document.getElementById('fingerTarget')
+  .addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      beginScan();
+    }
+  });
+
+// NEXT BUTTONS
+document.querySelectorAll('[data-next]').forEach(button => {
+  button.addEventListener('click', () => show(button.dataset.next));
+});
+
+// LIVE LOVE TIMER
+// July 2, 2026
+const startDate = new Date(2026, 6, 2, 0, 0, 0);
+
+function updateTimer() {
+  const difference = Math.max(0, Date.now() - startDate.getTime());
+  const totalSeconds = Math.floor(difference / 1000);
+
+  const days = Math.floor(totalSeconds / 86400);
+  const minutes = Math.floor(totalSeconds / 60) % 60;
+  const seconds = totalSeconds % 60;
+
+  document.getElementById('days').textContent =
+    String(days).padStart(3, '0');
+
+  document.getElementById('minutes').textContent =
+    String(minutes).padStart(2, '0');
+
+  document.getElementById('seconds').textContent =
+    String(seconds).padStart(2, '0');
+}
+
+updateTimer();
+setInterval(updateTimer, 1000);
+
+// FOREVER DATE REVEAL
+document.getElementById('revealEnd').addEventListener('click', () => {
+  show('thinking');
+
+  const date = document.getElementById('dateScroll');
+  const text = document.getElementById('thinkingText');
+  const forever = document.getElementById('foreverText');
+  const button = document.getElementById('toNote');
+
+  date.className = 'date-scroll';
+  date.textContent = 'Loading…';
+  forever.innerHTML = '';
+  button.style.display = 'none';
+
+  setTimeout(() => {
+    text.textContent = 'Maybe somewhere in the distant future…';
+    date.textContent = 'December 31, 2099';
+    date.className = 'date-scroll run-slow';
+  }, 900);
+
+  setTimeout(() => {
+    text.textContent = "Wait… that's still too soon.";
+    date.textContent = 'January 1, 3000';
+    date.className = 'date-scroll run-fast';
+  }, 2600);
+
+  setTimeout(() => {
+    text.textContent = 'Nope. Keep going…';
+    date.textContent = '∞';
+    date.className = 'date-scroll run-crazy';
+  }, 4100);
+
+  setTimeout(() => {
+    text.textContent = 'I found the answer.';
+    date.textContent = 'NEVER';
+    forever.innerHTML =
+      '<div class="end-message">It\'s never gonna end. ♡</div>';
+  }, 5350);
+
+  setTimeout(() => {
+    forever.innerHTML =
+      '<div class="end-message">It\'s never gonna end…<br>' +
+      '<span style="font-size:20px;color:#927783">' +
+      'unless you end it.</span>' +
+      '<span class="sad">🥺</span></div>';
+
+    button.style.display = 'inline-block';
+  }, 7000);
+});
+
+// MESSAGE SLIDESHOW
+let slideIndex = 0;
+let slideTimer = null;
+
+const slides = [...document.querySelectorAll('.slide')];
+
+function renderSlide() {
+  slides.forEach((slide, index) => {
+    slide.classList.toggle('active', index === slideIndex);
+  });
+
+  document.getElementById('slideCount').textContent =
+    String(slideIndex + 1).padStart(2, '0') +
+    ' / ' +
+    String(slides.length).padStart(2, '0');
+
+  document.getElementById('nextSlide').textContent =
+    slideIndex === slides.length - 1
+      ? 'Listen to your song ♡'
+      : 'Next little note ♡';
+}
+
+function startSlides() {
+  slideIndex = 0;
+  renderSlide();
+
+  clearInterval(slideTimer);
+
+  slideTimer = setInterval(() => {
+    if (slideIndex < slides.length - 1) {
+      slideIndex++;
+      renderSlide();
+    } else {
+      clearInterval(slideTimer);
+    }
+  }, 5200);
+}
+
+document.getElementById('nextSlide').addEventListener('click', () => {
+  if (slideIndex < slides.length - 1) {
+    slideIndex++;
+    renderSlide();
+  } else {
+    clearInterval(slideTimer);
+    show('song');
+  }
+});
+
+document.getElementById('toNote').addEventListener('click', () => {
+  show('message');
+  startSlides();
+});
+
+// MUSIC PLAYER
+const audio = document.getElementById('audio');
+const playBtn = document.getElementById('playBtn');
+const playIcon = document.getElementById('playIcon');
+const seek = document.getElementById('seek');
+
+function formatTime(time) {
+  if (!Number.isFinite(time)) return '0:00';
+
+  return Math.floor(time / 60) + ':' +
+    String(Math.floor(time % 60)).padStart(2, '0');
+}
+
+function setPlaying(playing) {
+  playIcon.innerHTML = playing
+    ? '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>'
+    : '<path d="M8 5v14l11-7z"/>';
+
+  playBtn.setAttribute(
+    'aria-label',
+    playing ? 'Pause song' : 'Play song'
+  );
+}
+
+playBtn.addEventListener('click', async () => {
+  if (audio.paused) {
+    try {
+      await audio.play();
+      setPlaying(true);
+    } catch (error) {
+      alert('Please put Naiha_Falling_Free.mp3 in the same folder as index.html.');
+    }
+  } else {
+    audio.pause();
+    setPlaying(false);
+  }
+});
+
+audio.addEventListener('timeupdate', () => {
+  if (audio.duration) {
+    seek.value = audio.currentTime / audio.duration * 100;
+
+    document.getElementById('current').textContent =
+      formatTime(audio.currentTime);
+  }
+});
+
+audio.addEventListener('loadedmetadata', () => {
+  document.getElementById('duration').textContent =
+    formatTime(audio.duration);
+});
+
+audio.addEventListener('ended', () => setPlaying(false));
+audio.addEventListener('pause', () => setPlaying(false));
+
+seek.addEventListener('input', () => {
+  if (audio.duration) {
+    audio.currentTime = seek.value / 100 * audio.duration;
+  }
+});
+
+// RESTART EXPERIENCE
+document.getElementById('again').addEventListener('click', () => {
+  audio.pause();
+  audio.currentTime = 0;
+  setPlaying(false);
+  clearInterval(slideTimer);
+  show('welcome');
+});
+</script>
 
 </body>
 </html>
